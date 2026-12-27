@@ -41,3 +41,19 @@
  window.RuachContent={page,ready,describe,apply,url};
  document.addEventListener('DOMContentLoaded',()=>{if(!(self!==top&&new URLSearchParams(location.search).has('ruach-editor')))ready.then(apply);},{once:true});
 })();
+
+// Add the payment route without altering existing editable content or links.
+document.addEventListener('DOMContentLoaded',()=>{
+ if(self!==top&&new URLSearchParams(location.search).has('ruach-editor'))return;
+ function addPaymentLink(target,classes){
+  if(!target||target.querySelector('[data-ruach-pay-link]'))return;
+  const a=document.createElement('a');a.href='/payments.html';a.textContent='Pay online';a.className=classes;a.dataset.ruachPayLink='true';target.append(a);
+ }
+ addPaymentLink(document.getElementById('more-dropdown'),'block px-5 py-3 hover:bg-orange-900/30 hover:text-orange-300 transition-colors');
+ addPaymentLink(document.querySelector('#mobile-menu nav'),'block py-3 px-4 border border-orange-500 rounded-xl text-center font-semibold hover:text-orange-400');
+ const hero=document.querySelector('section [data-rcontent="e51"]');
+ if((location.pathname==='/'||location.pathname==='/index.html')&&hero?.parentElement){
+  const wrap=document.createElement('div');wrap.style.marginTop='24px';hero.after(wrap);
+  addPaymentLink(wrap,'inline-block px-8 py-3 border border-orange-500 rounded-xl font-semibold text-orange-400 hover:bg-orange-900/20');
+ }
+});

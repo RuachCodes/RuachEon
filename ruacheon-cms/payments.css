@@ -1,0 +1,46 @@
+.pay-admin-content,#payments-workspace{min-width:0}
+.pay-gateways{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:22px}
+.pay-gateway,.pay-link-card,.pay-public-card,.pay-editor{display:flex;flex-direction:column;gap:13px;min-width:0}
+.pay-provider{font-size:20px;font-weight:800;letter-spacing:-.02em}
+.pay-card-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:9px}
+.pay-badge{font-weight:750;font-size:11px;border:1px solid var(--border);background:var(--surface-2);color:var(--muted);padding:5px 10px;border-radius:99px;white-space:normal}
+.pay-badge.active{background:var(--green-bg);color:var(--green)}
+.pay-toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}
+.pay-link-card .pay-toolbar{margin:0;gap:6px;margin-top:auto}
+.pay-list,.pay-public-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:14px}
+.pay-amount{font-size:clamp(18px,2.5vw,26px);font-weight:780;letter-spacing:-.04em;overflow-wrap:anywhere}
+.pay-url,.pay-help{font-size:12px;overflow-wrap:anywhere}
+.pay-list .pay-url{padding:8px;background:var(--bg);border-radius:8px}
+.pay-help{color:var(--muted);line-height:1.6;margin-bottom:3px}
+.pay-secondary-link,.pay-primary-link{display:inline-flex;justify-content:center;align-items:center;min-height:42px;padding:10px 14px;border:1px solid var(--border);border-radius:10px;text-decoration:none;color:var(--fg);font-size:13px;font-weight:700}
+.pay-secondary-link:hover{border-color:var(--accent)}
+.pay-primary-link{background:var(--accent-bg);color:#fff;border-color:var(--accent-bg)}
+.pay-primary-link:hover{filter:brightness(1.08)}
+.pay-status{overflow-wrap:anywhere;font-size:13px;padding:12px 15px;border-radius:10px;background:var(--accent-soft);margin-bottom:14px}
+.pay-status:empty{display:none}
+.pay-status[data-kind=error]{color:var(--danger);border:1px solid var(--danger)}
+.pay-status[data-kind=success]{background:var(--green-bg);color:var(--green)}
+.pay-editor{max-width:700px}
+.pay-editor .pay-check{display:flex;flex-direction:row-reverse;justify-content:flex-end;align-items:center;gap:10px}
+.pay-check input{width:18px;height:18px;accent-color:var(--accent-bg)}
+.pay-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pay-public .pay-main{max-width:1050px;padding:42px clamp(17px,4vw,42px) 46px}
+.pay-public-header{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:17px clamp(16px,4vw,46px);background:var(--surface);border-bottom:1px solid var(--border)}
+.pay-brand{display:flex;align-items:center;gap:7px;text-decoration:none;color:var(--fg);font-weight:800;letter-spacing:.035em;font-size:15px}
+.pay-brand img{width:46px;height:46px;object-fit:contain}
+.pay-brand small{display:block;color:var(--accent);font-size:9px;letter-spacing:.11em}
+.pay-public-header nav{display:flex;gap:18px}.pay-public-header nav a{color:var(--fg);text-decoration:none;font-size:13px;font-weight:650}
+.pay-intro{margin:16px 0 35px;max-width:650px}
+.pay-intro h1{font-size:clamp(38px,6vw,66px);line-height:1.01;margin:12px 0 14px;letter-spacing:-.065em}
+.pay-intro>p:not(.eyebrow){font-size:clamp(14px,2vw,17px);max-width:575px}
+.pay-public-checkout>.pay-card-top{margin-bottom:14px}
+.pay-filters{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:17px}
+.pay-filters button[aria-pressed=true]{color:var(--accent);border-color:var(--accent);background:var(--accent-soft)}
+.pay-public-card>.pay-badge{align-self:flex-start}.pay-public-card h3{font-size:19px}.pay-public-card>p{font-size:13px}
+.pay-public-card .pay-primary-link{margin-top:auto}
+.pay-assistance{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:28px}
+.pay-assistance>div{flex:1 1 300px}.pay-assistance p{font-size:13px;margin-top:8px}
+.pay-footer{text-align:center;padding:20px;color:var(--muted);font-size:11px;letter-spacing:.13em}
+.paper-pay-link a{color:#a9360d;text-decoration:underline;overflow-wrap:anywhere;word-break:break-word;font-size:11px;display:block;margin-top:5px}
+.pay-public .ruach-theme-toggle{margin:0 16px 16px}
+@media(max-width:650px){.pay-gateways,.pay-two{grid-template-columns:1fr}.pay-public-header{gap:8px}.pay-public-header nav{gap:10px}.pay-brand img{width:34px;height:34px}.pay-brand{font-size:12px}.pay-brand small{font-size:7px}.pay-public-header nav a{font-size:11px}.pay-public .pay-main{padding-top:26px}.pay-toolbar>*{flex:1 1 auto}}
