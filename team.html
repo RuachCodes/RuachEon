@@ -135,57 +135,57 @@
 <body class="min-h-screen relative">
 
   <!-- Video Background -->
-  <video id="video-bg" autoplay loop muted playsinline poster="Ruach favicon.png">
-    <source src="videos/bg-spirited-loop.webm" type="video/webm" />
-    <source src="videos/bg-spirited-loop.mp4" type="video/mp4" />
+  <video id="video-bg" autoplay loop muted playsinline poster="Ruach favicon.png" data-rcontent="e1">
+    <source src="videos/bg-spirited-loop.webm" type="video/webm"  data-rcontent="e2"/>
+    <source src="videos/bg-spirited-loop.mp4" type="video/mp4"  data-rcontent="e3"/>
   </video>
-  <div class="video-overlay"></div>
+  <div class="video-overlay" data-rcontent="e4"></div>
 
 <!-- Header / Navigation Bar -->
-<header class="fixed top-0 left-0 right-0 z-50 bg-black/70 backdrop-blur-xl border-b border-orange-900/30 shadow-lg transition-all duration-300">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="flex items-center justify-between h-16 sm:h-20">
+<header class="fixed top-0 left-0 right-0 z-50 bg-black/70 backdrop-blur-xl border-b border-orange-900/30 shadow-lg transition-all duration-300" data-rcontent="e5">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" data-rcontent="e6">
+    <div class="flex items-center justify-between h-16 sm:h-20" data-rcontent="e7">
       <!-- Logo & Brand -->
-      <a href="index.html" class="flex items-center gap-3 group">
-        <img src="Ruach favicon.png" alt="Ruacheon" class="h-10 sm:h-12 lg:h-14 w-auto transition-transform duration-300 group-hover:scale-110" />
-        <div class="flex flex-col">
-          <span class="text-lg sm:text-xl lg:text-2xl font-extrabold text-white tracking-tight">RUACHEON</span>
-          <span class="text-xs sm:text-sm text-orange-400/90 font-medium tracking-wider uppercase">Timeless Tech</span>
+      <a href="index.html" class="flex items-center gap-3 group" data-rcontent="e8">
+        <img src="Ruach favicon.png" alt="Ruacheon" class="h-10 sm:h-12 lg:h-14 w-auto transition-transform duration-300 group-hover:scale-110"  data-rcontent="e9"/>
+        <div class="flex flex-col" data-rcontent="e10">
+          <span class="text-lg sm:text-xl lg:text-2xl font-extrabold text-white tracking-tight" data-rcontent="e11">RUACHEON</span>
+          <span class="text-xs sm:text-sm text-orange-400/90 font-medium tracking-wider uppercase" data-rcontent="e12">Timeless Tech</span>
         </div>
       </a>
 
       <!-- Desktop Navigation -->
       <nav class="hidden lg:flex items-center gap-9 text-white font-medium">
-        <a href="index.html" class="hover:text-orange-400 transition-colors duration-200 relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-0.5 after:bg-orange-500 after:transition-all hover:after:w-full">Home</a>
-        <a href="services.html" class="hover:text-orange-400 transition-colors duration-200 relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-0.5 after:bg-orange-500 after:transition-all hover:after:w-full">Services</a>
-        <a href="portfolio.html" class="hover:text-orange-400 transition-colors duration-200 relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-0.5 after:bg-orange-500 after:transition-all hover:after:w-full">Portfolio</a>
-        <a href="pricing.html" class="hover:text-orange-400 transition-colors duration-200 relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-0.5 after:bg-orange-500 after:transition-all hover:after:w-full">Pricing</a>
-        <a href="about.html" class="hover:text-orange-400 transition-colors duration-200 relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-0.5 after:bg-orange-500 after:transition-all hover:after:w-full">About</a>
-        <a href="blog.html" class="hover:text-orange-400 transition-colors duration-200 relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-0.5 after:bg-orange-500 after:transition-all hover:after:w-full">Blog</a>
+        <a href="index.html" class="hover:text-orange-400 transition-colors duration-200 relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-0.5 after:bg-orange-500 after:transition-all hover:after:w-full" data-rcontent="e13">Home</a>
+        <a href="services.html" class="hover:text-orange-400 transition-colors duration-200 relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-0.5 after:bg-orange-500 after:transition-all hover:after:w-full" data-rcontent="e14">Services</a>
+        <a href="portfolio.html" class="hover:text-orange-400 transition-colors duration-200 relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-0.5 after:bg-orange-500 after:transition-all hover:after:w-full" data-rcontent="e15">Portfolio</a>
+        <a href="pricing.html" class="hover:text-orange-400 transition-colors duration-200 relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-0.5 after:bg-orange-500 after:transition-all hover:after:w-full" data-rcontent="e16">Pricing</a>
+        <a href="about.html" class="hover:text-orange-400 transition-colors duration-200 relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-0.5 after:bg-orange-500 after:transition-all hover:after:w-full" data-rcontent="e17">About</a>
+        <a href="blog.html" class="hover:text-orange-400 transition-colors duration-200 relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-0.5 after:bg-orange-500 after:transition-all hover:after:w-full" data-rcontent="e18">Blog</a>
 
         <!-- More Dropdown – click to toggle -->
-        <div class="relative">
-          <button id="more-toggle" class="flex items-center gap-1.5 hover:text-orange-400 transition-colors duration-200 focus:outline-none">
+        <div class="relative" data-rcontent="e19">
+          <button id="more-toggle" class="flex items-center gap-1.5 hover:text-orange-400 transition-colors duration-200 focus:outline-none" data-rcontent="e20">
             More
             <svg id="more-icon" class="w-4 h-4 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
             </svg>
           </button>
-          <div id="more-dropdown" class="absolute right-0 mt-1 w-56 bg-black/90 backdrop-blur-lg border border-orange-900/40 rounded-xl shadow-2xl py-2 hidden opacity-0 scale-95 transition-all duration-200">
-            <a href="team.html" class="block px-5 py-3 hover:bg-orange-900/30 hover:text-orange-300 transition-colors">Team</a>
-            <a href="hire us.html" class="block px-5 py-3 hover:bg-orange-900/30 hover:text-orange-300 transition-colors">Hire Us</a>
-            <a href="testimonial.html" class="block px-5 py-3 hover:bg-orange-900/30 hover:text-orange-300 transition-colors">Testimonial</a>
+          <div id="more-dropdown" class="absolute right-0 mt-1 w-56 bg-black/90 backdrop-blur-lg border border-orange-900/40 rounded-xl shadow-2xl py-2 hidden opacity-0 scale-95 transition-all duration-200" data-rcontent="e21">
+            <a href="team.html" class="block px-5 py-3 hover:bg-orange-900/30 hover:text-orange-300 transition-colors" data-rcontent="e22">Team</a>
+            <a href="hire us.html" class="block px-5 py-3 hover:bg-orange-900/30 hover:text-orange-300 transition-colors" data-rcontent="e23">Hire Us</a>
+            <a href="testimonial.html" class="block px-5 py-3 hover:bg-orange-900/30 hover:text-orange-300 transition-colors" data-rcontent="e24">Testimonial</a>
           </div>
         </div>
 
         <!-- CTA Button -->
-        <a href="contact.html" class="ml-4 px-6 py-2.5 bg-gradient-to-r from-orange-600 to-orange-500 text-white font-semibold rounded-full shadow-lg shadow-orange-600/30 hover:shadow-orange-600/50 hover:scale-105 transition-all duration-300">
+        <a href="contact.html" class="ml-4 px-6 py-2.5 bg-gradient-to-r from-orange-600 to-orange-500 text-white font-semibold rounded-full shadow-lg shadow-orange-600/30 hover:shadow-orange-600/50 hover:scale-105 transition-all duration-300" data-rcontent="e25">
           Contact Us
         </a>
       </nav>
 
       <!-- Mobile Hamburger Button -->
-      <button id="mobile-toggle" class="lg:hidden text-white focus:outline-none">
+      <button id="mobile-toggle" class="lg:hidden text-white focus:outline-none" data-rcontent="e26">
         <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
         </svg>
@@ -195,61 +195,61 @@
 </header>
 
 <!-- Mobile Menu -->
-<div id="mobile-menu" class="fixed top-0 right-0 h-full w-[85%] max-w-[320px] bg-black/95 backdrop-blur-xl translate-x-full transition-transform duration-300 z-[9999] lg:hidden overflow-y-auto">
-  <div class="p-6 flex flex-col h-full text-white">
-    <button id="mobile-close" class="self-end text-4xl font-light mb-8 hover:text-orange-400 transition">&times;</button>
+<div id="mobile-menu" class="fixed top-0 right-0 h-full w-[85%] max-w-[320px] bg-black/95 backdrop-blur-xl translate-x-full transition-transform duration-300 z-[9999] lg:hidden overflow-y-auto" data-rcontent="e27">
+  <div class="p-6 flex flex-col h-full text-white" data-rcontent="e28">
+    <button id="mobile-close" class="self-end text-4xl font-light mb-8 hover:text-orange-400 transition" data-rcontent="e29">&times;</button>
     
     <nav class="flex flex-col gap-6 text-lg font-medium">
-      <a href="index.html" class="hover:text-orange-400 transition py-2">Home</a>
-      <a href="services.html" class="hover:text-orange-400 transition py-2">Services</a>
-      <a href="portfolio.html" class="hover:text-orange-400 transition py-2">Portfolio</a>
-      <a href="pricing.html" class="hover:text-orange-400 transition py-2">Pricing</a>
-      <a href="about.html" class="hover:text-orange-400 transition py-2">About</a>
-      <a href="blog.html" class="hover:text-orange-400 transition py-2">Blog</a>
-      <a href="team.html" class="hover:text-orange-400 transition py-2">Team</a>
-      <a href="hire us.html" class="hover:text-orange-400 transition py-2">Hire Us</a>
-      <a href="testimonial.html" class="hover:text-orange-400 transition py-2">Testimonial</a>
+      <a href="index.html" class="hover:text-orange-400 transition py-2" data-rcontent="e30">Home</a>
+      <a href="services.html" class="hover:text-orange-400 transition py-2" data-rcontent="e31">Services</a>
+      <a href="portfolio.html" class="hover:text-orange-400 transition py-2" data-rcontent="e32">Portfolio</a>
+      <a href="pricing.html" class="hover:text-orange-400 transition py-2" data-rcontent="e33">Pricing</a>
+      <a href="about.html" class="hover:text-orange-400 transition py-2" data-rcontent="e34">About</a>
+      <a href="blog.html" class="hover:text-orange-400 transition py-2" data-rcontent="e35">Blog</a>
+      <a href="team.html" class="hover:text-orange-400 transition py-2" data-rcontent="e36">Team</a>
+      <a href="hire us.html" class="hover:text-orange-400 transition py-2" data-rcontent="e37">Hire Us</a>
+      <a href="testimonial.html" class="hover:text-orange-400 transition py-2" data-rcontent="e38">Testimonial</a>
       
-      <a href="contact.html" class="mt-auto inline-block px-8 py-4 bg-gradient-to-r from-orange-600 to-orange-500 rounded-full text-center font-semibold hover:scale-105 transition">
+      <a href="contact.html" class="mt-auto inline-block px-8 py-4 bg-gradient-to-r from-orange-600 to-orange-500 rounded-full text-center font-semibold hover:scale-105 transition" data-rcontent="e39">
         Contact Us
       </a>
     </nav>
   </div>
 </div>
 
-<div id="overlay" class="fixed inset-0 bg-black/60 hidden z-[9998] lg:hidden"></div>
+<div id="overlay" class="fixed inset-0 bg-black/60 hidden z-[9998] lg:hidden" data-rcontent="e40"></div>
 
-  <section class="py-32 md:py-40 bg-gradient-to-b from-black via-gray-950/80 to-black">
-    <div class="container mx-auto px-6 text-center">
-      <h1 class="text-5xl md:text-7xl font-extrabold flame-gradient mb-8">Our Team</h1>
-      <p class="text-xl md:text-2xl text-orange-300/90 max-w-3xl mx-auto">
+  <section class="py-32 md:py-40 bg-gradient-to-b from-black via-gray-950/80 to-black" data-rcontent="e41">
+    <div class="container mx-auto px-6 text-center" data-rcontent="e42">
+      <h1 class="text-5xl md:text-7xl font-extrabold flame-gradient mb-8" data-rcontent="e43">Our Team</h1>
+      <p class="text-xl md:text-2xl text-orange-300/90 max-w-3xl mx-auto" data-rcontent="e44">
         The passionate experts who bring Ruacheon’s vision to life with creativity, precision, and relentless drive.
       </p>
     </div>
   </section>
 
   <!-- Team Members -->
-  <section class="py-24">
-    <div class="container mx-auto px-6">
+  <section class="py-24" data-rcontent="e45">
+    <div class="container mx-auto px-6" data-rcontent="e46">
 
       <!-- Balogun Enoch -->
-      <div class="team-member-card">
-        <div class="flex flex-col items-center text-center">
-          <img src="images/My Profile 1.png" alt="Balogun Enoch" class="team-photo">
-          <h3 class="text-4xl md:text-5xl font-bold flame-gradient mb-4">Balogun Enoch</h3>
-          <p class="text-orange-300 text-2xl font-medium mb-3">Head of Department @ Ruach_Eon</p>
-          <p class="text-gray-400 text-xl mb-8">Web & Landing Page Specialist</p>
+      <div class="team-member-card" data-rcontent="e47">
+        <div class="flex flex-col items-center text-center" data-rcontent="e48">
+          <img src="images/My Profile 1.png" alt="Balogun Enoch" class="team-photo" data-rcontent="e49">
+          <h3 class="text-4xl md:text-5xl font-bold flame-gradient mb-4" data-rcontent="e50">Balogun Enoch</h3>
+          <p class="text-orange-300 text-2xl font-medium mb-3" data-rcontent="e51">Head of Department @ Ruach_Eon</p>
+          <p class="text-gray-400 text-xl mb-8" data-rcontent="e52">Web & Landing Page Specialist</p>
 
-          <div class="social-row">
-            <a href="https://x.com/Ruach_Eon" target="_blank" title="X / Twitter">
+          <div class="social-row" data-rcontent="e53">
+            <a href="https://x.com/Ruach_Eon" target="_blank" title="X / Twitter" data-rcontent="e54">
               <svg class="w-10 h-10" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231z"/></svg>
             </a>
-            <a href="https://linkedin.com/in/balogun-enoch" target="_blank" title="LinkedIn">
+            <a href="https://linkedin.com/in/balogun-enoch" target="_blank" title="LinkedIn" data-rcontent="e55">
               <svg class="w-10 h-10" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
             </a>
           </div>
 
-          <div class="bio-text collapsed" id="bio-1">
+          <div class="bio-text collapsed" id="bio-1" data-rcontent="e56">
             Balogun Enoch is the visionary Head of Department (HOD) at Ruach_Eon and the principal Web Design & Landing Page Specialist. He leads the strategic and technical direction of all digital projects, ensuring each website and landing page delivers exceptional performance, seamless user experience, and significant business impact. Balogun is a master of modern front-end development, specializing in Next.js, React, Tailwind CSS, TypeScript, and Framer Motion to build fast, accessible, SEO-first, and conversion-optimized digital experiences.
             <br><br>
             He architects solutions that consistently achieve elite Core Web Vitals scores (LCP < 1.8s, FID < 100ms, CLS < 0.05), designs high-conversion layouts using proven psychology-based principles (trust signals, urgency triggers, social proof, clear CTAs), and drives continuous improvement through rigorous A/B testing, heatmapping, scroll tracking, and user behavior analysis.
@@ -258,29 +258,29 @@
             <br><br>
             As a leader, he mentors junior developers, collaborates closely with designers, copywriters, and marketers, and delivers pixel-perfect, scalable websites that transform visitor traffic into measurable revenue growth — often achieving 40–80% conversion uplifts for clients through strategic design and relentless optimization.
           </div>
-          <span class="read-more text-orange-400 text-sm font-medium flex items-center gap-1" data-bio="1">
-            Read More <span class="text-xl">↓</span>
+          <span class="read-more text-orange-400 text-sm font-medium flex items-center gap-1" data-bio="1" data-rcontent="e57">
+            Read More <span class="text-xl" data-rcontent="e58">↓</span>
           </span>
         </div>
       </div>
 
       <!-- Ayomide Kolawole -->
-      <div class="team-member-card">
-        <div class="flex flex-col items-center text-center">
-          <img src="images/Ayomide.jpg" alt="Ayomide Kolawole" class="team-photo">
-          <h3 class="text-4xl md:text-5xl font-bold flame-gradient mb-4">Ayomide Kolawole</h3>
-          <p class="text-orange-300 font-medium text-2xl mb-3">Graphics & Logo Design Specialist</p>
+      <div class="team-member-card" data-rcontent="e59">
+        <div class="flex flex-col items-center text-center" data-rcontent="e60">
+          <img src="images/Ayomide.jpg" alt="Ayomide Kolawole" class="team-photo" data-rcontent="e61">
+          <h3 class="text-4xl md:text-5xl font-bold flame-gradient mb-4" data-rcontent="e62">Ayomide Kolawole</h3>
+          <p class="text-orange-300 font-medium text-2xl mb-3" data-rcontent="e63">Graphics & Logo Design Specialist</p>
 
-          <div class="social-row">
-            <a href="https://x.com/ayomide_kola" target="_blank" title="X / Twitter">
+          <div class="social-row" data-rcontent="e64">
+            <a href="https://x.com/ayomide_kola" target="_blank" title="X / Twitter" data-rcontent="e65">
               <svg class="w-10 h-10" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231z"/></svg>
             </a>
-            <a href="https://linkedin.com/in/ayomide-kolawole" target="_blank" title="LinkedIn">
+            <a href="https://linkedin.com/in/ayomide-kolawole" target="_blank" title="LinkedIn" data-rcontent="e66">
               <svg class="w-10 h-10" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
             </a>
           </div>
 
-          <div class="bio-text collapsed" id="bio-2">
+          <div class="bio-text collapsed" id="bio-2" data-rcontent="e67">
             Ayomide Kolawole is Ruacheon’s principal Graphics & Logo Design Specialist, responsible for creating powerful, cohesive, and emotionally resonant visual identities that help brands differentiate, build trust, and leave lasting impressions in competitive markets.
             <br><br>
             Ayomide’s comprehensive creative process includes designing distinctive, versatile logos (minimalist wordmarks, symbolic icons, monograms, combination marks) that scale beautifully across all mediums. He develops complete brand identity systems — primary/secondary color palettes, typography hierarchies, usage rules, mood boards, and comprehensive brand books — ensuring every touchpoint reflects the brand’s personality and values.
@@ -291,29 +291,29 @@
             <br><br>
             He masterfully blends contemporary design trends (retro-futurism, maximalism, AI-generated textures, glassmorphism, bold typography) with timeless principles — simplicity, scalability, negative space mastery, and emotional storytelling — resulting in assets that elevate brand recognition, perceived value, customer connection, and market positioning for Ruacheon clients.
           </div>
-          <span class="read-more text-orange-400 text-sm font-medium flex items-center gap-1" data-bio="2">
-            Read More <span class="text-xl">↓</span>
+          <span class="read-more text-orange-400 text-sm font-medium flex items-center gap-1" data-bio="2" data-rcontent="e68">
+            Read More <span class="text-xl" data-rcontent="e69">↓</span>
           </span>
         </div>
       </div>
 
       <!-- Samuel Oluwabiyi -->
-      <div class="team-member-card">
-        <div class="flex flex-col items-center text-center">
-          <img src="images/Samuel.jpg" alt="Samuel Oluwabiyi" class="team-photo">
-          <h3 class="text-4xl md:text-5xl font-bold flame-gradient mb-4">Samuel Oluwabiyi</h3>
-          <p class="text-orange-300 font-medium text-2xl mb-3">Email Marketing & Growth Specialist</p>
+      <div class="team-member-card" data-rcontent="e70">
+        <div class="flex flex-col items-center text-center" data-rcontent="e71">
+          <img src="images/Samuel.jpg" alt="Samuel Oluwabiyi" class="team-photo" data-rcontent="e72">
+          <h3 class="text-4xl md:text-5xl font-bold flame-gradient mb-4" data-rcontent="e73">Samuel Oluwabiyi</h3>
+          <p class="text-orange-300 font-medium text-2xl mb-3" data-rcontent="e74">Email Marketing & Growth Specialist</p>
 
-          <div class="social-row">
-            <a href="https://x.com/samuel_growth" target="_blank" title="X / Twitter">
+          <div class="social-row" data-rcontent="e75">
+            <a href="https://x.com/samuel_growth" target="_blank" title="X / Twitter" data-rcontent="e76">
               <svg class="w-10 h-10" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231z"/></svg>
             </a>
-            <a href="https://linkedin.com/in/samuel-oluwabiyi" target="_blank" title="LinkedIn">
+            <a href="https://linkedin.com/in/samuel-oluwabiyi" target="_blank" title="LinkedIn" data-rcontent="e77">
               <svg class="w-10 h-10" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
             </a>
           </div>
 
-          <div class="bio-text collapsed" id="bio-3">
+          <div class="bio-text collapsed" id="bio-3" data-rcontent="e78">
             Samuel Oluwabiyi is Ruacheon’s Email Marketing & Growth Specialist, focused on turning email into one of the most powerful, scalable, and profitable channels for clients. He designs and executes full-funnel email strategies that acquire new customers, nurture leads, recover lost revenue, increase average order value, reduce churn, and drive long-term business growth.
             <br><br>
             Samuel’s core areas of expertise include architecting high-converting email sequences (welcome series, educational nurture flows, promotional campaigns, abandoned cart recovery, win-back, post-purchase upsell/cross-sell), implementing advanced segmentation using behavioral data (browsing/purchase history), zero-party data (quizzes, preference centers), and RFM analysis, and creating interactive AMP emails with polls, carousels, countdown timers, product recommendations, and in-email checkout experiences.
@@ -322,29 +322,29 @@
             <br><br>
             Samuel analyzes key performance metrics (open rate, CTR, conversion rate, revenue per recipient, unsubscribe rate, spam complaints) and iterates weekly for continuous improvement. With a data-driven, customer-centric approach, he consistently delivers open rates of 35–50%, click-through rates of 5–12%, and strong ROI by combining persuasive copywriting, behavioral psychology, technical optimization, and strategic timing.
           </div>
-          <span class="read-more text-orange-400 text-sm font-medium flex items-center gap-1" data-bio="3">
-            Read More <span class="text-xl">↓</span>
+          <span class="read-more text-orange-400 text-sm font-medium flex items-center gap-1" data-bio="3" data-rcontent="e79">
+            Read More <span class="text-xl" data-rcontent="e80">↓</span>
           </span>
         </div>
       </div>
 
       <!-- NEW: Kolawole Oluwatosin - Video Editor -->
-      <div class="team-member-card">
-        <div class="flex flex-col items-center text-center">
-          <img src="images/Oluwatosin.jpg" alt="Kolawole Oluwatosin" class="team-photo">
-          <h3 class="text-4xl md:text-5xl font-bold flame-gradient mb-4">Kolawole Oluwatosin</h3>
-          <p class="text-orange-300 font-medium text-2xl mb-3">Video Editor & Motion Designer</p>
+      <div class="team-member-card" data-rcontent="e81">
+        <div class="flex flex-col items-center text-center" data-rcontent="e82">
+          <img src="images/Oluwatosin.jpg" alt="Kolawole Oluwatosin" class="team-photo" data-rcontent="e83">
+          <h3 class="text-4xl md:text-5xl font-bold flame-gradient mb-4" data-rcontent="e84">Kolawole Oluwatosin</h3>
+          <p class="text-orange-300 font-medium text-2xl mb-3" data-rcontent="e85">Video Editor & Motion Designer</p>
 
-          <div class="social-row">
-            <a href="https://x.com/kolawole_oluwa" target="_blank" title="X / Twitter">
+          <div class="social-row" data-rcontent="e86">
+            <a href="https://x.com/kolawole_oluwa" target="_blank" title="X / Twitter" data-rcontent="e87">
               <svg class="w-10 h-10" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231z"/></svg>
             </a>
-            <a href="https://linkedin.com/in/kolawole-oluwatosin" target="_blank" title="LinkedIn">
+            <a href="https://linkedin.com/in/kolawole-oluwatosin" target="_blank" title="LinkedIn" data-rcontent="e88">
               <svg class="w-10 h-10" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
             </a>
           </div>
 
-          <div class="bio-text collapsed" id="bio-4">
+          <div class="bio-text collapsed" id="bio-4" data-rcontent="e89">
             Kolawole Oluwatosin is Ruacheon’s dedicated Video Editor and Motion Designer, bringing stories to life through cinematic visuals, smooth transitions, and captivating storytelling. He is a certified professional in Premiere Pro, Filmora, CapCut, PowerDirector, and KineMaster, giving him mastery over both professional and mobile-first editing workflows.
             <br><br>
             With a keen eye for pacing, color grading, sound design, and visual effects, Kolawole creates high-energy reels, brand storytelling videos, promotional campaigns, explainer videos, and social media content that consistently drive engagement and conversions.
@@ -353,8 +353,8 @@
             <br><br>
             Kolawole is passionate about turning raw footage into powerful visual narratives that help brands stand out in today’s fast-moving digital landscape.
           </div>
-          <span class="read-more text-orange-400 text-sm font-medium flex items-center gap-1" data-bio="4">
-            Read More <span class="text-xl">↓</span>
+          <span class="read-more text-orange-400 text-sm font-medium flex items-center gap-1" data-bio="4" data-rcontent="e90">
+            Read More <span class="text-xl" data-rcontent="e91">↓</span>
           </span>
         </div>
       </div>
@@ -362,12 +362,12 @@
     </div>
   </section>
 
-  <footer class="bg-black text-white py-20 border-t border-orange-900/50">
-    <div class="container mx-auto px-6 text-center">
-      <img src="Ruach favicon.png" alt="Ruacheon" class="h-28 mx-auto mb-10 opacity-90"/>
-      <p class="text-orange-400 font-medium text-2xl mb-6">RUACHEON – TIMELESS TECH</p>
-      <p class="text-gray-400 mb-12 text-xl">Web • Landing Pages • Graphics • Logos • Email Marketing • Video Editing</p>
-      <p class="text-base text-gray-600">© 2026 Ruacheon. All rights reserved.</p>
+  <footer class="bg-black text-white py-20 border-t border-orange-900/50" data-rcontent="e92">
+    <div class="container mx-auto px-6 text-center" data-rcontent="e93">
+      <img src="Ruach favicon.png" alt="Ruacheon" class="h-28 mx-auto mb-10 opacity-90" data-rcontent="e94"/>
+      <p class="text-orange-400 font-medium text-2xl mb-6" data-rcontent="e95">RUACHEON – TIMELESS TECH</p>
+      <p class="text-gray-400 mb-12 text-xl" data-rcontent="e96">Web • Landing Pages • Graphics • Logos • Email Marketing • Video Editing</p>
+      <p class="text-base text-gray-600" data-rcontent="e97">© 2026 Ruacheon. All rights reserved.</p>
     </div>
   </footer>
 
@@ -453,5 +453,9 @@
     console.log('Team page loaded with new Video Editor – all optimized');
   });
   </script>
+
+  <script src="/ruacheon-cms/config.js"></script>
+  <script src="/ruacheon-cms/client.js"></script>
+  <script src="/ruacheon-cms/content.js"></script>
 </body>
 </html>

@@ -1,0 +1,72 @@
+[
+  {
+    "id": "original-0",
+    "category": "Web Design",
+    "image": "/Web/Web%201.png",
+    "color": "from-blue-600 to-indigo-700",
+    "title": "The Future of Web Design: Trends Shaping 2026",
+    "summary": "Responsive design evolves with AI personalization, micro-interactions, accessibility-first principles, and sustainable practices...",
+    "body": "Web design in 2026 is no longer just about aesthetics — it's about intelligent, adaptive experiences that prioritize users and performance. AI now powers dynamic layouts that change based on behavior, device, and context in real time.\n\nKey trends driving the industry:\n\n1. AI-Driven Personalization\nSites adapt colors, content order, and CTAs instantly. Example: Netflix-style recommendations for product pages.\n\n2. Voice & Gesture Interfaces\nTouchless navigation is becoming standard on mobile and smart devices.\n\n3. Sustainable & Ethical Design\nLow-energy animations, dark mode defaults, and green hosting reduce carbon footprint.\n\n4. 3D & Immersive Web Experiences\nWebGL-powered interactive heroes and AR previews engage users longer.\n\n5. Inclusive & Accessible-First Design\nBuilt-in ARIA roles, high contrast modes, keyboard navigation, and screen reader optimization from day one.\n\nBest practices for implementation:\n- Start with mobile-first approach\n- Use CSS variables and custom properties for easy theming\n- Test across real devices and browsers\n- Prioritize Core Web Vitals (LCP < 2.5s, FID < 100ms, CLS < 0.1)\n\nTools to use: Figma for prototyping, Tailwind CSS for rapid styling, Vercel for edge deployment.\n\nThe future belongs to designers who blend creativity with data-driven decisions and ethical considerations.",
+    "active": true
+  },
+  {
+    "id": "original-1",
+    "category": "Landing Pages",
+    "image": "/Web/Web%202.png",
+    "color": "from-purple-600 to-pink-600",
+    "title": "Landing Page Mastery: Conversion Secrets for 2026",
+    "summary": "One goal, zero distractions — the new rules for high-converting landing pages in the age of short attention spans...",
+    "body": "Landing pages remain the #1 tool for lead generation, sales, and sign-ups. In 2026, success comes from speed, trust, and hyper-relevance.\n\nCore conversion principles:\n\n- Strong Hero Section\nBenefit-first headline + subheadline + short looping video or Lottie animation.\n\n- Social Proof Above the Fold\nReal testimonials, client logos, case study snippets, trust badges.\n\n- Single, High-Contrast CTA\nUrgency copy (\"Claim Now – Limited Spots\") + contrasting color.\n\n- Progressive Forms\nAsk for name/email first, more details later via multi-step or conditional logic.\n\n- AI-Powered Optimization\nAutomatic A/B testing for headlines, images, copy via tools like Unbounce or Optimizely.\n\nProven tactics:\n- Remove navigation bar completely\n- Add exit-intent popups with discount\n- Use countdown timers for limited offers\n- Include video testimonials or explainer clips\n\nCase study: A SaaS client increased sign-ups 47% by simplifying copy and adding social proof. Always test mobile speed (<3s load time) and track heatmaps/scroll depth.\n\nFocus on clarity, value, and urgency — the winning formula in 2026.",
+    "active": true
+  },
+  {
+    "id": "original-2",
+    "category": "Graphics Design",
+    "image": "/images/Graphics%2010.png",
+    "color": "from-teal-500 to-cyan-600",
+    "title": "Graphics Design Trends Dominating 2026",
+    "summary": "Bold gradients, AI textures, human imperfection, and maximalism — what's hot in visual design right now...",
+    "body": "Graphics design in 2026 is embracing personality, emotion, and technology. Trends reflect a desire for authenticity in a heavily AI-generated world.\n\nTop trends for 2026:\n\n- Retro-Futurism\n80s/90s synthwave aesthetics meet modern chrome and neon gradients.\n\n- AI-Enhanced Organic Textures\nProcedural patterns with hand-drawn imperfections for warmth.\n\n- Maximalism & Layered Chaos\nRich, busy compositions with overlapping elements, textures, and typography.\n\n- Inclusive & Diverse Illustration\nRepresentation of real people, cultures, and body types.\n\n- Motion & Interactive Graphics\nShort loops for social media, web heroes, and AR filters.\n\nPractical tips:\n- Combine Midjourney/Stable Diffusion for concepts + Photoshop for refinement\n- Use Figma for collaborative workflows\n- Export in SVG for scalability, WebP for fast web loading\n- Ensure accessibility: high contrast, alt text, no flashing animations\n\nThe winning approach: blend AI speed with human emotion and storytelling.",
+    "active": true
+  },
+  {
+    "id": "original-3",
+    "category": "Logo Design",
+    "image": "/images/Graphics%2011.jpg",
+    "color": "from-amber-500 to-orange-600",
+    "title": "Logo Design Principles That Still Work in 2026",
+    "summary": "Simplicity, scalability, and storytelling — timeless rules for modern logos that stand out...",
+    "body": "Logo design is the cornerstone of brand recognition. In 2026, effective logos balance timeless principles with digital adaptability.\n\nCore principles:\n\n- Simplicity & Memorability\nFewer elements = stronger recall (think Nike, Apple)\n\n- Versatility & Scalability\nWorks in black/white, favicon size, motion, merchandise\n\n- Meaningful Symbolism\nSubtle storytelling without being overly literal\n\n- Adaptability\nFunctions as wordmark, icon, monogram, animated version\n\n- Emotional Resonance\nEvokes the right feeling (trust, energy, luxury)\n\nModern process:\n1. Research brand values, competitors, audience\n2. Sketch 50+ concepts by hand\n3. Digitize in Illustrator/Figma\n4. Test in multiple contexts (app icon, billboard, dark mode)\n5. Refine with feedback\n\nAvoid common mistakes: trendy effects, too many colors, poor negative space. Focus on longevity — a good logo lasts decades.",
+    "active": true
+  },
+  {
+    "id": "original-4",
+    "category": "Email Marketing",
+    "image": "/Email%20Marketing/Bro2.jpg",
+    "color": "from-red-500 to-rose-600",
+    "title": "Email Marketing Strategies That Win in 2026",
+    "summary": "Personalization at scale, interactive emails, privacy-first automation, and deliverability focus...",
+    "body": "Email marketing delivers the highest ROI of any digital channel in 2026. Success requires relevance, interactivity, and trust.\n\nWinning strategies:\n\n- Hyper-Personalization\nAI segments by behavior, location, past purchases — dynamic content blocks\n\n- Interactive Emails\nAMP technology: polls, carousels, product recommendations, in-email checkout\n\n- Zero-Party Data\nPreference centers, quizzes, style finders — users willingly share info\n\n- Smart Automation Flows\nWelcome series, abandoned cart, win-back, post-purchase upsell\n\n- Deliverability Mastery\nIP warm-up, DKIM/SPF/DMARC, clean lists, avoid spam triggers\n\nMetrics to watch:\n- Open rate >30%\n- Click-through >5%\n- Conversion rate >2%\n\nBest practice: A/B test everything (subject lines, send time, images), comply with GDPR/CAN-SPAM, and always offer clear unsubscribe. Personalization + interactivity = loyalty.",
+    "active": true
+  },
+  {
+    "id": "original-5",
+    "category": "Branding",
+    "image": "/images/Graphics%2012.jpg",
+    "color": "from-emerald-500 to-green-600",
+    "title": "Branding in the AI Era: Strategies for 2026",
+    "summary": "Authenticity, consistency, emotional connection — building brands that last in an automated world...",
+    "body": "Branding in 2026 is about standing out in a sea of AI-generated content. Authenticity and human connection are the differentiators.\n\nKey strategies:\n\n- Human-First Storytelling\nReal stories, behind-the-scenes, founder voices — AI can't replicate emotion\n\n- Multi-Sensory Identity\nVisuals + sound (voiceovers, jingles), motion, AR filters, tactile packaging\n\n- Community Co-Creation\nUser-generated content, fan art, collaborative campaigns\n\n- Purpose-Driven Positioning\nSustainability, ethics, social impact — consumers demand values alignment\n\n- Adaptive Brand Systems\nFlexible guidelines for digital, physical, voice, metaverse\n\nFramework to build:\n1. Define core values & mission\n2. Create visual (logo, colors, typography) + verbal (tone, messaging) system\n3. Apply consistently across all touchpoints\n4. Measure sentiment & evolve with audience\n\nA strong brand turns customers into advocates and increases lifetime value dramatically.",
+    "active": true
+  },
+  {
+    "id": "original-6",
+    "category": "SEO / AEO",
+    "image": "/Web/Web%203.png",
+    "color": "from-cyan-500 to-blue-600",
+    "title": "SEO & AEO Trends to Master in 2026",
+    "summary": "From keyword stuffing to answer-first content — the new rules of visibility in AI search...",
+    "body": "Search in 2026 is dominated by AI overviews and direct answers. Traditional SEO is evolving into AEO (Answer Engine Optimization).\n\nKey shifts:\n\n- AEO Priority\nWrite content that directly answers questions in clear, structured format for AI summaries\n\n- Zero-Click Dominance\nOptimize for featured snippets, AI overviews, voice search results\n\n- E-E-A-T Emphasis\nExperience, Expertise, Authoritativeness, Trustworthiness — show real credentials\n\n- Voice & Visual Search\nOptimize alt text, schema for images, natural language answers\n\n- Technical Foundations\nCore Web Vitals (LCP <2.5s, FID <100ms, CLS <0.1), mobile-first, HTTPS\n\nActionable steps:\n- Use schema markup (FAQ, HowTo, Article)\n- Create comprehensive topic clusters\n- Answer user intent in first paragraph\n- Monitor AI visibility tools\n- Build backlinks from authoritative sites\n\nThe future favors helpful, original, authoritative content over keyword tricks.",
+    "active": true
+  }
+]

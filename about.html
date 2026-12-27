@@ -45,59 +45,59 @@
 <body class="min-h-screen relative">
 
   <!-- Video Background -->
-  <video id="video-bg" autoplay loop muted playsinline poster="Ruach favicon.png">
-    <source src="videos/bg-spirited-loop.webm" type="video/webm" />
-    <source src="videos/bg-spirited-loop.mp4" type="video/mp4" />
+  <video id="video-bg" autoplay loop muted playsinline poster="Ruach favicon.png" data-rcontent="e1">
+    <source src="videos/bg-spirited-loop.webm" type="video/webm"  data-rcontent="e2"/>
+    <source src="videos/bg-spirited-loop.mp4" type="video/mp4"  data-rcontent="e3"/>
   </video>
 
   <!-- Semi-transparent dark overlay -->
-  <div class="video-overlay"></div>
+  <div class="video-overlay" data-rcontent="e4"></div>
 
 <!-- Header / Navigation Bar -->
-<header class="fixed top-0 left-0 right-0 z-50 bg-black/70 backdrop-blur-xl border-b border-orange-900/30 shadow-lg transition-all duration-300">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="flex items-center justify-between h-16 sm:h-20">
+<header class="fixed top-0 left-0 right-0 z-50 bg-black/70 backdrop-blur-xl border-b border-orange-900/30 shadow-lg transition-all duration-300" data-rcontent="e5">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" data-rcontent="e6">
+    <div class="flex items-center justify-between h-16 sm:h-20" data-rcontent="e7">
       <!-- Logo & Brand -->
-      <a href="index.html" class="flex items-center gap-3 group">
-        <img src="Ruach favicon.png" alt="Ruacheon" class="h-10 sm:h-12 lg:h-14 w-auto transition-transform duration-300 group-hover:scale-110" />
-        <div class="flex flex-col">
-          <span class="text-lg sm:text-xl lg:text-2xl font-extrabold text-white tracking-tight">RUACHEON</span>
-          <span class="text-xs sm:text-sm text-orange-400/90 font-medium tracking-wider uppercase">Timeless Tech</span>
+      <a href="index.html" class="flex items-center gap-3 group" data-rcontent="e8">
+        <img src="Ruach favicon.png" alt="Ruacheon" class="h-10 sm:h-12 lg:h-14 w-auto transition-transform duration-300 group-hover:scale-110"  data-rcontent="e9"/>
+        <div class="flex flex-col" data-rcontent="e10">
+          <span class="text-lg sm:text-xl lg:text-2xl font-extrabold text-white tracking-tight" data-rcontent="e11">RUACHEON</span>
+          <span class="text-xs sm:text-sm text-orange-400/90 font-medium tracking-wider uppercase" data-rcontent="e12">Timeless Tech</span>
         </div>
       </a>
 
       <!-- Desktop Navigation -->
       <nav class="hidden lg:flex items-center gap-9 text-white font-medium">
-        <a href="index.html" class="hover:text-orange-400 transition-colors duration-200 relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-0.5 after:bg-orange-500 after:transition-all hover:after:w-full">Home</a>
-        <a href="services.html" class="hover:text-orange-400 transition-colors duration-200 relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-0.5 after:bg-orange-500 after:transition-all hover:after:w-full">Services</a>
-        <a href="portfolio.html" class="hover:text-orange-400 transition-colors duration-200 relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-0.5 after:bg-orange-500 after:transition-all hover:after:w-full">Portfolio</a>
-        <a href="pricing.html" class="hover:text-orange-400 transition-colors duration-200 relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-0.5 after:bg-orange-500 after:transition-all hover:after:w-full">Pricing</a>
-        <a href="about.html" class="hover:text-orange-400 transition-colors duration-200 relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-0.5 after:bg-orange-500 after:transition-all hover:after:w-full">About</a>
-        <a href="blog.html" class="hover:text-orange-400 transition-colors duration-200 relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-0.5 after:bg-orange-500 after:transition-all hover:after:w-full">Blog</a>
+        <a href="index.html" class="hover:text-orange-400 transition-colors duration-200 relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-0.5 after:bg-orange-500 after:transition-all hover:after:w-full" data-rcontent="e13">Home</a>
+        <a href="services.html" class="hover:text-orange-400 transition-colors duration-200 relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-0.5 after:bg-orange-500 after:transition-all hover:after:w-full" data-rcontent="e14">Services</a>
+        <a href="portfolio.html" class="hover:text-orange-400 transition-colors duration-200 relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-0.5 after:bg-orange-500 after:transition-all hover:after:w-full" data-rcontent="e15">Portfolio</a>
+        <a href="pricing.html" class="hover:text-orange-400 transition-colors duration-200 relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-0.5 after:bg-orange-500 after:transition-all hover:after:w-full" data-rcontent="e16">Pricing</a>
+        <a href="about.html" class="hover:text-orange-400 transition-colors duration-200 relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-0.5 after:bg-orange-500 after:transition-all hover:after:w-full" data-rcontent="e17">About</a>
+        <a href="blog.html" class="hover:text-orange-400 transition-colors duration-200 relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-0.5 after:bg-orange-500 after:transition-all hover:after:w-full" data-rcontent="e18">Blog</a>
 
         <!-- More Dropdown – click to toggle -->
-        <div class="relative">
-          <button id="more-toggle" class="flex items-center gap-1.5 hover:text-orange-400 transition-colors duration-200 focus:outline-none">
+        <div class="relative" data-rcontent="e19">
+          <button id="more-toggle" class="flex items-center gap-1.5 hover:text-orange-400 transition-colors duration-200 focus:outline-none" data-rcontent="e20">
             More
             <svg id="more-icon" class="w-4 h-4 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
             </svg>
           </button>
-          <div id="more-dropdown" class="absolute right-0 mt-1 w-56 bg-black/90 backdrop-blur-lg border border-orange-900/40 rounded-xl shadow-2xl py-2 hidden opacity-0 scale-95 transition-all duration-200">
-            <a href="team.html" class="block px-5 py-3 hover:bg-orange-900/30 hover:text-orange-300 transition-colors">Team</a>
-            <a href="hire us.html" class="block px-5 py-3 hover:bg-orange-900/30 hover:text-orange-300 transition-colors">Hire Us</a>
-            <a href="testimonial.html" class="block px-5 py-3 hover:bg-orange-900/30 hover:text-orange-300 transition-colors">Testimonial</a>
+          <div id="more-dropdown" class="absolute right-0 mt-1 w-56 bg-black/90 backdrop-blur-lg border border-orange-900/40 rounded-xl shadow-2xl py-2 hidden opacity-0 scale-95 transition-all duration-200" data-rcontent="e21">
+            <a href="team.html" class="block px-5 py-3 hover:bg-orange-900/30 hover:text-orange-300 transition-colors" data-rcontent="e22">Team</a>
+            <a href="hire us.html" class="block px-5 py-3 hover:bg-orange-900/30 hover:text-orange-300 transition-colors" data-rcontent="e23">Hire Us</a>
+            <a href="testimonial.html" class="block px-5 py-3 hover:bg-orange-900/30 hover:text-orange-300 transition-colors" data-rcontent="e24">Testimonial</a>
           </div>
         </div>
 
         <!-- CTA Button -->
-        <a href="contact.html" class="ml-4 px-6 py-2.5 bg-gradient-to-r from-orange-600 to-orange-500 text-white font-semibold rounded-full shadow-lg shadow-orange-600/30 hover:shadow-orange-600/50 hover:scale-105 transition-all duration-300">
+        <a href="contact.html" class="ml-4 px-6 py-2.5 bg-gradient-to-r from-orange-600 to-orange-500 text-white font-semibold rounded-full shadow-lg shadow-orange-600/30 hover:shadow-orange-600/50 hover:scale-105 transition-all duration-300" data-rcontent="e25">
           Contact Us
         </a>
       </nav>
 
       <!-- Mobile Hamburger Button -->
-      <button id="mobile-toggle" class="lg:hidden text-white focus:outline-none">
+      <button id="mobile-toggle" class="lg:hidden text-white focus:outline-none" data-rcontent="e26">
         <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
         </svg>
@@ -107,25 +107,25 @@
 </header>
 
 <!-- ==================== MOBILE MENU (added – required for your JS to work) ==================== -->
-<div id="mobile-menu" class="fixed top-0 right-0 h-full w-[85%] max-w-[320px] bg-black/95 backdrop-blur-xl translate-x-full transition-transform duration-300 z-[9999] lg:hidden overflow-y-auto">
-  <div class="p-6 flex flex-col h-full text-white">
-    <button id="mobile-close" class="self-end text-4xl font-light mb-8 hover:text-orange-400 transition">&times;</button>
+<div id="mobile-menu" class="fixed top-0 right-0 h-full w-[85%] max-w-[320px] bg-black/95 backdrop-blur-xl translate-x-full transition-transform duration-300 z-[9999] lg:hidden overflow-y-auto" data-rcontent="e27">
+  <div class="p-6 flex flex-col h-full text-white" data-rcontent="e28">
+    <button id="mobile-close" class="self-end text-4xl font-light mb-8 hover:text-orange-400 transition" data-rcontent="e29">&times;</button>
     
     <nav class="flex flex-col gap-6 text-lg font-medium">
-      <a href="index.html" class="hover:text-orange-400 transition py-2">Home</a>
-      <a href="services.html" class="hover:text-orange-400 transition py-2">Services</a>
-      <a href="portfolio.html" class="hover:text-orange-400 transition py-2">Portfolio</a>
-      <a href="pricing.html" class="hover:text-orange-400 transition py-2">Pricing</a>
-      <a href="about.html" class="hover:text-orange-400 transition py-2">About</a>
-      <a href="blog.html" class="hover:text-orange-400 transition py-2">Blog</a>
+      <a href="index.html" class="hover:text-orange-400 transition py-2" data-rcontent="e30">Home</a>
+      <a href="services.html" class="hover:text-orange-400 transition py-2" data-rcontent="e31">Services</a>
+      <a href="portfolio.html" class="hover:text-orange-400 transition py-2" data-rcontent="e32">Portfolio</a>
+      <a href="pricing.html" class="hover:text-orange-400 transition py-2" data-rcontent="e33">Pricing</a>
+      <a href="about.html" class="hover:text-orange-400 transition py-2" data-rcontent="e34">About</a>
+      <a href="blog.html" class="hover:text-orange-400 transition py-2" data-rcontent="e35">Blog</a>
       
-      <div class="border-t border-orange-900/40 my-4 pt-4">
-        <a href="team.html" class="hover:text-orange-400 transition block py-2">Team</a>
-        <a href="hire us.html" class="hover:text-orange-400 transition block py-2">Hire Us</a>
-        <a href="testimonial.html" class="hover:text-orange-400 transition block py-2">Testimonial</a>
+      <div class="border-t border-orange-900/40 my-4 pt-4" data-rcontent="e36">
+        <a href="team.html" class="hover:text-orange-400 transition block py-2" data-rcontent="e37">Team</a>
+        <a href="hire us.html" class="hover:text-orange-400 transition block py-2" data-rcontent="e38">Hire Us</a>
+        <a href="testimonial.html" class="hover:text-orange-400 transition block py-2" data-rcontent="e39">Testimonial</a>
       </div>
       
-      <a href="contact.html" class="mt-auto inline-block px-8 py-4 bg-gradient-to-r from-orange-600 to-orange-500 rounded-full text-center font-semibold hover:scale-105 transition">
+      <a href="contact.html" class="mt-auto inline-block px-8 py-4 bg-gradient-to-r from-orange-600 to-orange-500 rounded-full text-center font-semibold hover:scale-105 transition" data-rcontent="e40">
         Contact Us
       </a>
     </nav>
@@ -133,68 +133,68 @@
 </div>
 
 <!-- Mobile menu overlay (dark background when open) -->
-<div id="overlay" class="fixed inset-0 bg-black/60 hidden z-[9998] lg:hidden"></div>
+<div id="overlay" class="fixed inset-0 bg-black/60 hidden z-[9998] lg:hidden" data-rcontent="e41"></div>
 <!-- ==================== END MOBILE MENU ==================== -->
 
-<section class="py-28 md:py-40 text-center bg-gradient-to-b from-black via-gray-950 to-black">
-  <div class="container mx-auto px-6">
-    <h1 class="text-5xl md:text-7xl font-extrabold mb-6 flame-gradient">About Ruacheon</h1>
-    <p class="text-3xl md:text-4xl font-semibold text-orange-400 mb-10">TIMELESS TECH</p>
-    <p class="text-lg md:text-2xl max-w-4xl mx-auto mb-14 text-gray-300 leading-relaxed">
+<section class="py-28 md:py-40 text-center bg-gradient-to-b from-black via-gray-950 to-black" data-rcontent="e42">
+  <div class="container mx-auto px-6" data-rcontent="e43">
+    <h1 class="text-5xl md:text-7xl font-extrabold mb-6 flame-gradient" data-rcontent="e44">About Ruacheon</h1>
+    <p class="text-3xl md:text-4xl font-semibold text-orange-400 mb-10" data-rcontent="e45">TIMELESS TECH</p>
+    <p class="text-lg md:text-2xl max-w-4xl mx-auto mb-14 text-gray-300 leading-relaxed" data-rcontent="e46">
       We are a passionate digital agency ignited by creativity, strategy, and real results. Our mission is to empower brands with bold online presence that stands out and converts.
     </p>
   </div>
 </section>
 
-<section class="py-20">
-  <div class="container mx-auto px-6">
-    <div class="max-w-4xl mx-auto text-center md:text-left">
-      <h2 class="text-4xl md:text-7xl font-bold flame-gradient mb-10">Our Story</h2>
-      <p class="text-lg text-gray-300 leading-relaxed mb-8">
+<section class="py-20" data-rcontent="e47">
+  <div class="container mx-auto px-6" data-rcontent="e48">
+    <div class="max-w-4xl mx-auto text-center md:text-left" data-rcontent="e49">
+      <h2 class="text-4xl md:text-7xl font-bold flame-gradient mb-10" data-rcontent="e50">Our Story</h2>
+      <p class="text-lg text-gray-300 leading-relaxed mb-8" data-rcontent="e51">
         Ruacheon was born from a simple belief: every brand deserves a powerful, timeless digital voice. Founded with a spark of passion for innovation and growth, we combine cutting-edge web design, magnetic landing pages, striking graphics & logos, and high-impact email marketing to help businesses thrive in a crowded digital world.
       </p>
-      <p class="text-lg text-gray-300 leading-relaxed mb-8">
+      <p class="text-lg text-gray-300 leading-relaxed mb-8" data-rcontent="e52">
         Our name draws from the idea of "Ruach" (spirit/breath of life) and "Eon" (timeless energy) — reflecting our drive to infuse lasting vitality into every project we touch. We don't just build websites or send emails; we ignite transformations.
       </p>
     </div>
   </div>
 </section>
 
-<section class="py-20 bg-black/40">
-  <div class="container mx-auto px-6">
-    <h2 class="text-4xl md:text-5xl font-bold text-center mb-16 flame-gradient">What Drives Us</h2>
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-7x5 mx-auto">
-      <div class="bg-gray-900/70 p-8 rounded-2xl border border-orange-900/40 text-center">
-        <div class="text-6xl mb-6 flame-gradient font-black">Creativity</div>
-        <p class="text-gray-300">We believe bold ideas deserve bold execution. Every design tells a story.</p>
+<section class="py-20 bg-black/40" data-rcontent="e53">
+  <div class="container mx-auto px-6" data-rcontent="e54">
+    <h2 class="text-4xl md:text-5xl font-bold text-center mb-16 flame-gradient" data-rcontent="e55">What Drives Us</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-7x5 mx-auto" data-rcontent="e56">
+      <div class="bg-gray-900/70 p-8 rounded-2xl border border-orange-900/40 text-center" data-rcontent="e57">
+        <div class="text-6xl mb-6 flame-gradient font-black" data-rcontent="e58">Creativity</div>
+        <p class="text-gray-300" data-rcontent="e59">We believe bold ideas deserve bold execution. Every design tells a story.</p>
       </div>
-      <div class="bg-gray-900/70 p-8 rounded-2xl border border-orange-900/40 text-center">
-        <div class="text-6xl mb-6 flame-gradient font-black">Results</div>
-        <p class="text-gray-300">Beautiful is great — but beautiful that converts is our standard.</p>
+      <div class="bg-gray-900/70 p-8 rounded-2xl border border-orange-900/40 text-center" data-rcontent="e60">
+        <div class="text-6xl mb-6 flame-gradient font-black" data-rcontent="e61">Results</div>
+        <p class="text-gray-300" data-rcontent="e62">Beautiful is great — but beautiful that converts is our standard.</p>
       </div>
-      <div class="bg-gray-900/70 p-8 rounded-2xl border border-orange-900/40 text-center">
-        <div class="text-6xl mb-6 flame-gradient font-black">Partnership</div>
-        <p class="text-gray-300">We grow when you grow. Your success is our fuel.</p>
+      <div class="bg-gray-900/70 p-8 rounded-2xl border border-orange-900/40 text-center" data-rcontent="e63">
+        <div class="text-6xl mb-6 flame-gradient font-black" data-rcontent="e64">Partnership</div>
+        <p class="text-gray-300" data-rcontent="e65">We grow when you grow. Your success is our fuel.</p>
       </div>
     </div>
   </div>
 </section>
 
-<section class="py-20">
-  <div class="container mx-auto px-6 text-center">
-    <h2 class="text-4xl font-bold mb-12 flame-gradient">Ready to Work Together?</h2>
-    <a href="contact.html" class="btn-flame text-white px-12 py-6 rounded-xl text-xl font-bold shadow-2xl shadow-orange-700/30 hover:shadow-orange-600/50 transition inline-block">
+<section class="py-20" data-rcontent="e66">
+  <div class="container mx-auto px-6 text-center" data-rcontent="e67">
+    <h2 class="text-4xl font-bold mb-12 flame-gradient" data-rcontent="e68">Ready to Work Together?</h2>
+    <a href="contact.html" class="btn-flame text-white px-12 py-6 rounded-xl text-xl font-bold shadow-2xl shadow-orange-700/30 hover:shadow-orange-600/50 transition inline-block" data-rcontent="e69">
       Let's Ignite Your Vision
     </a>
   </div>
 </section>
 
-<footer class="bg-black text-white py-12 border-t border-orange-900/50">
-  <div class="container mx-auto px-6 text-center">
-    <img src="Ruach favicon.png" alt="Ruacheon" class="h-20 mx-auto mb-6 opacity-90"/>
-    <p class="text-orange-400 font-medium text-lg mb-3">RUACHEON – TIMELESS TECH</p>
-    <p class="text-gray-400 mb-8">Web • Landing Pages • Graphics • Logos • Email Marketing</p>
-    <p class="text-sm text-gray-600">© 2026 Ruacheon. All rights reserved.</p>
+<footer class="bg-black text-white py-12 border-t border-orange-900/50" data-rcontent="e70">
+  <div class="container mx-auto px-6 text-center" data-rcontent="e71">
+    <img src="Ruach favicon.png" alt="Ruacheon" class="h-20 mx-auto mb-6 opacity-90" data-rcontent="e72"/>
+    <p class="text-orange-400 font-medium text-lg mb-3" data-rcontent="e73">RUACHEON – TIMELESS TECH</p>
+    <p class="text-gray-400 mb-8" data-rcontent="e74">Web • Landing Pages • Graphics • Logos • Email Marketing</p>
+    <p class="text-sm text-gray-600" data-rcontent="e75">© 2026 Ruacheon. All rights reserved.</p>
   </div>
 </footer>
 
@@ -273,5 +273,9 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 </script>
 
+
+  <script src="/ruacheon-cms/config.js"></script>
+  <script src="/ruacheon-cms/client.js"></script>
+  <script src="/ruacheon-cms/content.js"></script>
 </body>
 </html>

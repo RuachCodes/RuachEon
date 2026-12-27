@@ -1,21 +1,25 @@
 <!doctype html>
 <html lang="en" data-ruach-theme="dark">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Ruacheon | Portfolio management</title><link rel="icon" href="/Ruach%20favicon.png"><link rel="stylesheet" href="/ruacheon-cms/dashboard.css"><link rel="stylesheet" href="/ruacheon-cms/theme.css"><script src="/ruacheon-cms/theme.js"></script><script src="/ruacheon-cms/config.js"></script><script src="/ruacheon-cms/client.js"></script><script defer src="/ruacheon-cms/dashboard.js"></script></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Ruacheon | Website management</title><link rel="icon" href="/Ruach%20favicon.png"><link rel="stylesheet" href="/ruacheon-cms/dashboard.css"><link rel="stylesheet" href="/ruacheon-cms/theme.css"><script src="/ruacheon-cms/theme.js"></script><script src="/ruacheon-cms/config.js"></script><script src="/ruacheon-cms/client.js"></script><script defer src="/ruacheon-cms/dashboard.js"></script><link rel="stylesheet" href="/ruacheon-cms/content-admin.css"><script defer src="/ruacheon-cms/content-admin.js"></script></head>
 <body>
 <header class="top"><a class="brand" href="/"><img src="/Ruach%20favicon.png" alt=""> <span>RUACHEON<small>TIMELESS TECH</small></span></a><a href="/" class="navlink">View website ↗</a><button id="logout" hidden>Sign out</button></header>
 <main>
 <section id="login-panel" class="login panel">
-<h1>Sign in</h1><p>Manage your Ruacheon portfolio.</p>
+<h1>Sign in</h1><p>Manage your Ruacheon website, portfolio and blog.</p>
 <form id="login-form"><label>Email<input id="email" type="email" autocomplete="username" required></label><label>Password<input id="password" type="password" autocomplete="current-password" required></label><button class="primary" type="submit">Sign in</button></form>
 </section>
 <div id="notice" role="status" aria-live="polite"></div>
 <section id="workspace" hidden>
+<nav class="cms-nav" aria-label="Management"><button id="tab-portfolio" class="primary" type="button">Portfolio</button><button id="tab-pages" type="button">Website editor</button><button id="tab-blog" type="button">Blog manager</button></nav>
+<div id="portfolio-workspace">
 <div class="heading"><div><h1>Portfolio</h1><p>Manage your work across each existing service category.</p></div><button id="new" class="primary">+ Add project</button></div>
 <div class="stats" id="stats"></div>
 <div class="panel">
 <div class="toolbar"><label>Category<select id="category-filter"><option value="">All categories</option><option value="web">Web design</option><option value="graphics">Graphics & logos</option><option value="email">Email marketing</option><option value="video">Video editing</option></select></label><label>Group<select id="group-filter"><option value="">All groups</option></select></label><label>Search<input id="search" type="search" placeholder="Find a project"></label><button id="reload">Refresh</button></div>
 <div class="tablewrap"><table><thead><tr><th>Project</th><th>Category / group</th><th>Order</th><th>Status</th><th>Actions</th></tr></thead><tbody id="projects"></tbody></table></div><p id="empty" hidden>No projects match your filters.</p>
 </div>
+</div>
+<div id="content-workspace" hidden></div>
 </section>
 </main>
 <dialog id="editor"><form id="project-form" class="panel"><div class="heading"><h2 id="editor-heading">Add project</h2><button type="button" id="close-editor" aria-label="Close">×</button></div>

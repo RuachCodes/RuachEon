@@ -61,59 +61,59 @@
 <body class="min-h-screen relative">
 
   <!-- Video Background -->
-  <video id="video-bg" autoplay loop muted playsinline poster="Ruach favicon.png">
-    <source src="videos/bg-spirited-loop.webm" type="video/webm" />
-    <source src="videos/bg-spirited-loop.mp4" type="video/mp4" />
+  <video id="video-bg" autoplay loop muted playsinline poster="Ruach favicon.png" data-rcontent="e1">
+    <source src="videos/bg-spirited-loop.webm" type="video/webm"  data-rcontent="e2"/>
+    <source src="videos/bg-spirited-loop.mp4" type="video/mp4"  data-rcontent="e3"/>
   </video>
 
   <!-- Semi-transparent dark overlay -->
-  <div class="video-overlay"></div>
+  <div class="video-overlay" data-rcontent="e4"></div>
 
   <!-- Header / Navigation Bar -->
-  <header class="fixed top-0 left-0 right-0 z-50 bg-black/70 backdrop-blur-xl border-b border-orange-900/30 shadow-lg transition-all duration-300">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-16 sm:h-20">
+  <header class="fixed top-0 left-0 right-0 z-50 bg-black/70 backdrop-blur-xl border-b border-orange-900/30 shadow-lg transition-all duration-300" data-rcontent="e5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" data-rcontent="e6">
+      <div class="flex items-center justify-between h-16 sm:h-20" data-rcontent="e7">
         <!-- Logo & Brand -->
-        <a href="index.html" class="flex items-center gap-3 group">
-          <img src="Ruach favicon.png" alt="Ruacheon" class="h-10 sm:h-12 lg:h-14 w-auto transition-transform duration-300 group-hover:scale-110" />
-          <div class="flex flex-col">
-            <span class="text-lg sm:text-xl lg:text-2xl font-extrabold text-white tracking-tight">RUACHEON</span>
-            <span class="text-xs sm:text-sm text-orange-400/90 font-medium tracking-wider uppercase">Timeless Tech</span>
+        <a href="index.html" class="flex items-center gap-3 group" data-rcontent="e8">
+          <img src="Ruach favicon.png" alt="Ruacheon" class="h-10 sm:h-12 lg:h-14 w-auto transition-transform duration-300 group-hover:scale-110"  data-rcontent="e9"/>
+          <div class="flex flex-col" data-rcontent="e10">
+            <span class="text-lg sm:text-xl lg:text-2xl font-extrabold text-white tracking-tight" data-rcontent="e11">RUACHEON</span>
+            <span class="text-xs sm:text-sm text-orange-400/90 font-medium tracking-wider uppercase" data-rcontent="e12">Timeless Tech</span>
           </div>
         </a>
 
         <!-- Desktop Navigation -->
         <nav class="hidden lg:flex items-center gap-9 text-white font-medium">
-          <a href="index.html" class="hover:text-orange-400 transition-colors duration-200 relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-0.5 after:bg-orange-500 after:transition-all hover:after:w-full">Home</a>
-          <a href="services.html" class="hover:text-orange-400 transition-colors duration-200 relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-0.5 after:bg-orange-500 after:transition-all hover:after:w-full">Services</a>
-          <a href="portfolio.html" class="hover:text-orange-400 transition-colors duration-200 relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-0.5 after:bg-orange-500 after:transition-all hover:after:w-full">Portfolio</a>
-          <a href="pricing.html" class="hover:text-orange-400 transition-colors duration-200 relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-0.5 after:bg-orange-500 after:transition-all hover:after:w-full">Pricing</a>
-          <a href="about.html" class="hover:text-orange-400 transition-colors duration-200 relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-0.5 after:bg-orange-500 after:transition-all hover:after:w-full">About</a>
-          <a href="blog.html" class="hover:text-orange-400 transition-colors duration-200 relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-0.5 after:bg-orange-500 after:transition-all hover:after:w-full">Blog</a>
+          <a href="index.html" class="hover:text-orange-400 transition-colors duration-200 relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-0.5 after:bg-orange-500 after:transition-all hover:after:w-full" data-rcontent="e13">Home</a>
+          <a href="services.html" class="hover:text-orange-400 transition-colors duration-200 relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-0.5 after:bg-orange-500 after:transition-all hover:after:w-full" data-rcontent="e14">Services</a>
+          <a href="portfolio.html" class="hover:text-orange-400 transition-colors duration-200 relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-0.5 after:bg-orange-500 after:transition-all hover:after:w-full" data-rcontent="e15">Portfolio</a>
+          <a href="pricing.html" class="hover:text-orange-400 transition-colors duration-200 relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-0.5 after:bg-orange-500 after:transition-all hover:after:w-full" data-rcontent="e16">Pricing</a>
+          <a href="about.html" class="hover:text-orange-400 transition-colors duration-200 relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-0.5 after:bg-orange-500 after:transition-all hover:after:w-full" data-rcontent="e17">About</a>
+          <a href="blog.html" class="hover:text-orange-400 transition-colors duration-200 relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-0.5 after:bg-orange-500 after:transition-all hover:after:w-full" data-rcontent="e18">Blog</a>
 
           <!-- More Dropdown – click to toggle -->
-          <div class="relative">
-            <button id="more-toggle" class="flex items-center gap-1.5 hover:text-orange-400 transition-colors duration-200 focus:outline-none">
+          <div class="relative" data-rcontent="e19">
+            <button id="more-toggle" class="flex items-center gap-1.5 hover:text-orange-400 transition-colors duration-200 focus:outline-none" data-rcontent="e20">
               More
               <svg id="more-icon" class="w-4 h-4 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
               </svg>
             </button>
-            <div id="more-dropdown" class="absolute right-0 mt-1 w-56 bg-black/90 backdrop-blur-lg border border-orange-900/40 rounded-xl shadow-2xl py-2 hidden opacity-0 scale-95 transition-all duration-200">
-              <a href="team.html" class="block px-5 py-3 hover:bg-orange-900/30 hover:text-orange-300 transition-colors">Team</a>
-              <a href="hire us.html" class="block px-5 py-3 hover:bg-orange-900/30 hover:text-orange-300 transition-colors">Hire Us</a>
-              <a href="testimonial.html" class="block px-5 py-3 hover:bg-orange-900/30 hover:text-orange-300 transition-colors">Testimonial</a>
+            <div id="more-dropdown" class="absolute right-0 mt-1 w-56 bg-black/90 backdrop-blur-lg border border-orange-900/40 rounded-xl shadow-2xl py-2 hidden opacity-0 scale-95 transition-all duration-200" data-rcontent="e21">
+              <a href="team.html" class="block px-5 py-3 hover:bg-orange-900/30 hover:text-orange-300 transition-colors" data-rcontent="e22">Team</a>
+              <a href="hire us.html" class="block px-5 py-3 hover:bg-orange-900/30 hover:text-orange-300 transition-colors" data-rcontent="e23">Hire Us</a>
+              <a href="testimonial.html" class="block px-5 py-3 hover:bg-orange-900/30 hover:text-orange-300 transition-colors" data-rcontent="e24">Testimonial</a>
             </div>
           </div>
 
           <!-- CTA Button -->
-          <a href="contact.html" class="ml-4 px-6 py-2.5 bg-gradient-to-r from-orange-600 to-orange-500 text-white font-semibold rounded-full shadow-lg shadow-orange-600/30 hover:shadow-orange-600/50 hover:scale-105 transition-all duration-300">
+          <a href="contact.html" class="ml-4 px-6 py-2.5 bg-gradient-to-r from-orange-600 to-orange-500 text-white font-semibold rounded-full shadow-lg shadow-orange-600/30 hover:shadow-orange-600/50 hover:scale-105 transition-all duration-300" data-rcontent="e25">
             Contact Us
           </a>
         </nav>
 
         <!-- Mobile Hamburger Button -->
-        <button id="mobile-toggle" class="lg:hidden text-white focus:outline-none">
+        <button id="mobile-toggle" class="lg:hidden text-white focus:outline-none" data-rcontent="e26">
           <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
           </svg>
@@ -123,25 +123,25 @@
   </header>
 
   <!-- ==================== MOBILE MENU (added – required for your JS to work) ==================== -->
-  <div id="mobile-menu" class="fixed top-0 right-0 h-full w-[85%] max-w-[320px] bg-black/95 backdrop-blur-xl translate-x-full transition-transform duration-300 z-[9999] lg:hidden overflow-y-auto">
-    <div class="p-6 flex flex-col h-full text-white">
-      <button id="mobile-close" class="self-end text-4xl font-light mb-8 hover:text-orange-400 transition">&times;</button>
+  <div id="mobile-menu" class="fixed top-0 right-0 h-full w-[85%] max-w-[320px] bg-black/95 backdrop-blur-xl translate-x-full transition-transform duration-300 z-[9999] lg:hidden overflow-y-auto" data-rcontent="e27">
+    <div class="p-6 flex flex-col h-full text-white" data-rcontent="e28">
+      <button id="mobile-close" class="self-end text-4xl font-light mb-8 hover:text-orange-400 transition" data-rcontent="e29">&times;</button>
       
       <nav class="flex flex-col gap-6 text-lg font-medium">
-        <a href="index.html" class="hover:text-orange-400 transition py-2">Home</a>
-        <a href="services.html" class="hover:text-orange-400 transition py-2">Services</a>
-        <a href="portfolio.html" class="hover:text-orange-400 transition py-2">Portfolio</a>
-        <a href="pricing.html" class="hover:text-orange-400 transition py-2">Pricing</a>
-        <a href="about.html" class="hover:text-orange-400 transition py-2">About</a>
-        <a href="blog.html" class="hover:text-orange-400 transition py-2">Blog</a>
+        <a href="index.html" class="hover:text-orange-400 transition py-2" data-rcontent="e30">Home</a>
+        <a href="services.html" class="hover:text-orange-400 transition py-2" data-rcontent="e31">Services</a>
+        <a href="portfolio.html" class="hover:text-orange-400 transition py-2" data-rcontent="e32">Portfolio</a>
+        <a href="pricing.html" class="hover:text-orange-400 transition py-2" data-rcontent="e33">Pricing</a>
+        <a href="about.html" class="hover:text-orange-400 transition py-2" data-rcontent="e34">About</a>
+        <a href="blog.html" class="hover:text-orange-400 transition py-2" data-rcontent="e35">Blog</a>
         
-        <div class="border-t border-orange-900/40 my-4 pt-4">
-          <a href="team.html" class="hover:text-orange-400 transition block py-2">Team</a>
-          <a href="hire us.html" class="hover:text-orange-400 transition block py-2">Hire Us</a>
-          <a href="testimonial.html" class="hover:text-orange-400 transition block py-2">Testimonial</a>
+        <div class="border-t border-orange-900/40 my-4 pt-4" data-rcontent="e36">
+          <a href="team.html" class="hover:text-orange-400 transition block py-2" data-rcontent="e37">Team</a>
+          <a href="hire us.html" class="hover:text-orange-400 transition block py-2" data-rcontent="e38">Hire Us</a>
+          <a href="testimonial.html" class="hover:text-orange-400 transition block py-2" data-rcontent="e39">Testimonial</a>
         </div>
         
-        <a href="contact.html" class="mt-auto inline-block px-8 py-4 bg-gradient-to-r from-orange-600 to-orange-500 rounded-full text-center font-semibold hover:scale-105 transition">
+        <a href="contact.html" class="mt-auto inline-block px-8 py-4 bg-gradient-to-r from-orange-600 to-orange-500 rounded-full text-center font-semibold hover:scale-105 transition" data-rcontent="e40">
           Contact Us
         </a>
       </nav>
@@ -149,49 +149,49 @@
   </div>
 
   <!-- Mobile menu overlay (dark background when open) -->
-  <div id="overlay" class="fixed inset-0 bg-black/60 hidden z-[9998] lg:hidden"></div>
+  <div id="overlay" class="fixed inset-0 bg-black/60 hidden z-[9998] lg:hidden" data-rcontent="e41"></div>
   <!-- ==================== END MOBILE MENU ==================== -->
 
   <!-- Hire Us Section -->
-  <section class="py-24 bg-gray-950/70">
-    <div class="container mx-auto px-6">
-      <div class="max-w-4xl mx-auto bg-gray-900/50 p-12 md:p-16 rounded-3xl border border-orange-900/30 backdrop-blur-sm">
-        <h2 class="text-4xl md:text-5xl font-extrabold flame-gradient mb-8 text-center">Hire Us</h2>
-        <p class="text-xl text-gray-300 mb-12 text-center leading-relaxed">
+  <section class="py-24 bg-gray-950/70" data-rcontent="e42">
+    <div class="container mx-auto px-6" data-rcontent="e43">
+      <div class="max-w-4xl mx-auto bg-gray-900/50 p-12 md:p-16 rounded-3xl border border-orange-900/30 backdrop-blur-sm" data-rcontent="e44">
+        <h2 class="text-4xl md:text-5xl font-extrabold flame-gradient mb-8 text-center" data-rcontent="e45">Hire Us</h2>
+        <p class="text-xl text-gray-300 mb-12 text-center leading-relaxed" data-rcontent="e46">
           Do you want to take your brand to the next level, with world-class web, graphics, or email solutions? Let's build something extraordinary together.
         </p>
 
-        <form id="hire-form" action="https://formspree.io/f/xdalekog" method="POST" class="grid grid-cols-1 md:grid-cols-2 gap-8">
-          <input type="text" name="name" placeholder="Your Full Name" class="bg-[#111] border border-gray-700 rounded-2xl p-6 text-white focus:outline-none focus:border-orange-500 transition text-xl" required>
-          <input type="email" name="email" placeholder="Your Email Address" class="bg-[#111] border border-gray-700 rounded-2xl p-6 text-white focus:outline-none focus:border-orange-500 transition text-xl" required>
-          <input type="tel" name="phone" placeholder="Phone Number (optional)" class="bg-[#111] border border-gray-700 rounded-2xl p-6 text-white focus:outline-none focus:border-orange-500 transition text-xl md:col-span-2">
-          <select name="project_type" class="bg-[#111] border border-gray-700 rounded-2xl p-6 text-white focus:outline-none focus:border-orange-500 transition text-xl md:col-span-2">
-            <option value="">What kind of project are you interested in?</option>
-            <option value="web">Web Design / Landing Page</option>
-            <option value="graphics">Graphics / Logo Design</option>
-            <option value="email">Email Marketing Campaign</option>
-            <option value="full-brand">Full Brand Identity</option>
-            <option value="other">Other / Consultation</option>
+        <form id="hire-form" action="https://formspree.io/f/xdalekog" method="POST" class="grid grid-cols-1 md:grid-cols-2 gap-8" data-rcontent="e47">
+          <input type="text" name="name" placeholder="Your Full Name" class="bg-[#111] border border-gray-700 rounded-2xl p-6 text-white focus:outline-none focus:border-orange-500 transition text-xl" required data-rcontent="e48">
+          <input type="email" name="email" placeholder="Your Email Address" class="bg-[#111] border border-gray-700 rounded-2xl p-6 text-white focus:outline-none focus:border-orange-500 transition text-xl" required data-rcontent="e49">
+          <input type="tel" name="phone" placeholder="Phone Number (optional)" class="bg-[#111] border border-gray-700 rounded-2xl p-6 text-white focus:outline-none focus:border-orange-500 transition text-xl md:col-span-2" data-rcontent="e50">
+          <select name="project_type" class="bg-[#111] border border-gray-700 rounded-2xl p-6 text-white focus:outline-none focus:border-orange-500 transition text-xl md:col-span-2" data-rcontent="e51">
+            <option value="" data-rcontent="e52">What kind of project are you interested in?</option>
+            <option value="web" data-rcontent="e53">Web Design / Landing Page</option>
+            <option value="graphics" data-rcontent="e54">Graphics / Logo Design</option>
+            <option value="email" data-rcontent="e55">Email Marketing Campaign</option>
+            <option value="full-brand" data-rcontent="e56">Full Brand Identity</option>
+            <option value="other" data-rcontent="e57">Other / Consultation</option>
           </select>
-          <textarea name="message" placeholder="Tell us about your project, goals, timeline, and budget..." rows="8" class="bg-[#111] border border-gray-700 rounded-2xl p-6 text-white focus:outline-none focus:border-orange-500 transition text-xl md:col-span-2" required></textarea>
-          <button type="submit" class="btn-flame text-white px-16 py-8 rounded-2xl text-2xl font-bold md:col-span-2 hover:shadow-2xl transition">
+          <textarea name="message" placeholder="Tell us about your project, goals, timeline, and budget..." rows="8" class="bg-[#111] border border-gray-700 rounded-2xl p-6 text-white focus:outline-none focus:border-orange-500 transition text-xl md:col-span-2" required data-rcontent="e58"></textarea>
+          <button type="submit" class="btn-flame text-white px-16 py-8 rounded-2xl text-2xl font-bold md:col-span-2 hover:shadow-2xl transition" data-rcontent="e59">
             Send Message →
           </button>
         </form>
 
-        <p class="text-gray-400 text-center mt-10 text-xl">
+        <p class="text-gray-400 text-center mt-10 text-xl" data-rcontent="e60">
           We usually reply within 24–48 hours. We Look forward to work with you. 
         </p>
       </div>
     </div>
   </section>
 
-  <footer class="bg-black text-white py-12 border-t border-orange-900/50">
-    <div class="container mx-auto px-6 text-center">
-      <img src="Ruach favicon.png" alt="Ruacheon" class="h-20 mx-auto mb-6 opacity-90"/>
-      <p class="text-orange-400 font-medium text-lg mb-3">RUACHEON – TIMELESS TECH</p>
-      <p class="text-gray-400 mb-8">Web • Landing Pages • Graphics • Logos • Email Marketing</p>
-      <p class="text-sm text-gray-600">© 2026 Ruacheon. All rights reserved.</p>
+  <footer class="bg-black text-white py-12 border-t border-orange-900/50" data-rcontent="e61">
+    <div class="container mx-auto px-6 text-center" data-rcontent="e62">
+      <img src="Ruach favicon.png" alt="Ruacheon" class="h-20 mx-auto mb-6 opacity-90" data-rcontent="e63"/>
+      <p class="text-orange-400 font-medium text-lg mb-3" data-rcontent="e64">RUACHEON – TIMELESS TECH</p>
+      <p class="text-gray-400 mb-8" data-rcontent="e65">Web • Landing Pages • Graphics • Logos • Email Marketing</p>
+      <p class="text-sm text-gray-600" data-rcontent="e66">© 2026 Ruacheon. All rights reserved.</p>
     </div>
   </footer>
 
@@ -270,5 +270,9 @@
   });
   </script>
 
+
+  <script src="/ruacheon-cms/config.js"></script>
+  <script src="/ruacheon-cms/client.js"></script>
+  <script src="/ruacheon-cms/content.js"></script>
 </body>
 </html>

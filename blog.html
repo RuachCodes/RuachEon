@@ -123,57 +123,57 @@
 <body class="min-h-screen relative">
 
   <!-- Video Background -->
-  <video id="video-bg" autoplay loop muted playsinline poster="Ruach favicon.png">
-    <source src="videos/bg-spirited-loop.webm" type="video/webm" />
-    <source src="videos/bg-spirited-loop.mp4" type="video/mp4" />
+  <video id="video-bg" autoplay loop muted playsinline poster="Ruach favicon.png" data-rcontent="e1">
+    <source src="videos/bg-spirited-loop.webm" type="video/webm"  data-rcontent="e2"/>
+    <source src="videos/bg-spirited-loop.mp4" type="video/mp4"  data-rcontent="e3"/>
   </video>
-  <div class="video-overlay"></div>
+  <div class="video-overlay" data-rcontent="e4"></div>
 
   <!-- Header / Navigation Bar -->
-  <header class="fixed top-0 left-0 right-0 z-50 bg-black/70 backdrop-blur-xl border-b border-orange-900/30 shadow-lg transition-all duration-300">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-16 sm:h-20">
+  <header class="fixed top-0 left-0 right-0 z-50 bg-black/70 backdrop-blur-xl border-b border-orange-900/30 shadow-lg transition-all duration-300" data-rcontent="e5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" data-rcontent="e6">
+      <div class="flex items-center justify-between h-16 sm:h-20" data-rcontent="e7">
         <!-- Logo & Brand -->
-        <a href="index.html" class="flex items-center gap-3 group">
-          <img src="Ruach favicon.png" alt="Ruacheon" class="h-10 sm:h-12 lg:h-14 w-auto transition-transform duration-300 group-hover:scale-110" />
-          <div class="flex flex-col">
-            <span class="text-lg sm:text-xl lg:text-2xl font-extrabold text-white tracking-tight">RUACHEON</span>
-            <span class="text-xs sm:text-sm text-orange-400/90 font-medium tracking-wider uppercase">Timeless Tech</span>
+        <a href="index.html" class="flex items-center gap-3 group" data-rcontent="e8">
+          <img src="Ruach favicon.png" alt="Ruacheon" class="h-10 sm:h-12 lg:h-14 w-auto transition-transform duration-300 group-hover:scale-110"  data-rcontent="e9"/>
+          <div class="flex flex-col" data-rcontent="e10">
+            <span class="text-lg sm:text-xl lg:text-2xl font-extrabold text-white tracking-tight" data-rcontent="e11">RUACHEON</span>
+            <span class="text-xs sm:text-sm text-orange-400/90 font-medium tracking-wider uppercase" data-rcontent="e12">Timeless Tech</span>
           </div>
         </a>
 
         <!-- Desktop Navigation -->
         <nav class="hidden lg:flex items-center gap-9 text-white font-medium">
-          <a href="index.html" class="hover:text-orange-400 transition-colors duration-200 relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-0.5 after:bg-orange-500 after:transition-all hover:after:w-full">Home</a>
-          <a href="services.html" class="hover:text-orange-400 transition-colors duration-200 relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-0.5 after:bg-orange-500 after:transition-all hover:after:w-full">Services</a>
-          <a href="portfolio.html" class="hover:text-orange-400 transition-colors duration-200 relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-0.5 after:bg-orange-500 after:transition-all hover:after:w-full">Portfolio</a>
-          <a href="pricing.html" class="hover:text-orange-400 transition-colors duration-200 relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-0.5 after:bg-orange-500 after:transition-all hover:after:w-full">Pricing</a>
-          <a href="about.html" class="hover:text-orange-400 transition-colors duration-200 relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-0.5 after:bg-orange-500 after:transition-all hover:after:w-full">About</a>
-          <a href="blog.html" class="hover:text-orange-400 transition-colors duration-200 relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-0.5 after:bg-orange-500 after:transition-all hover:after:w-full">Blog</a>
+          <a href="index.html" class="hover:text-orange-400 transition-colors duration-200 relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-0.5 after:bg-orange-500 after:transition-all hover:after:w-full" data-rcontent="e13">Home</a>
+          <a href="services.html" class="hover:text-orange-400 transition-colors duration-200 relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-0.5 after:bg-orange-500 after:transition-all hover:after:w-full" data-rcontent="e14">Services</a>
+          <a href="portfolio.html" class="hover:text-orange-400 transition-colors duration-200 relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-0.5 after:bg-orange-500 after:transition-all hover:after:w-full" data-rcontent="e15">Portfolio</a>
+          <a href="pricing.html" class="hover:text-orange-400 transition-colors duration-200 relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-0.5 after:bg-orange-500 after:transition-all hover:after:w-full" data-rcontent="e16">Pricing</a>
+          <a href="about.html" class="hover:text-orange-400 transition-colors duration-200 relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-0.5 after:bg-orange-500 after:transition-all hover:after:w-full" data-rcontent="e17">About</a>
+          <a href="blog.html" class="hover:text-orange-400 transition-colors duration-200 relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-0.5 after:bg-orange-500 after:transition-all hover:after:w-full" data-rcontent="e18">Blog</a>
 
           <!-- More Dropdown – click to toggle -->
-          <div class="relative">
-            <button id="more-toggle" class="flex items-center gap-1.5 hover:text-orange-400 transition-colors duration-200 focus:outline-none">
+          <div class="relative" data-rcontent="e19">
+            <button id="more-toggle" class="flex items-center gap-1.5 hover:text-orange-400 transition-colors duration-200 focus:outline-none" data-rcontent="e20">
               More
               <svg id="more-icon" class="w-4 h-4 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
               </svg>
             </button>
-            <div id="more-dropdown" class="absolute right-0 mt-1 w-56 bg-black/90 backdrop-blur-lg border border-orange-900/40 rounded-xl shadow-2xl py-2 hidden opacity-0 scale-95 transition-all duration-200">
-              <a href="team.html" class="block px-5 py-3 hover:bg-orange-900/30 hover:text-orange-300 transition-colors">Team</a>
-              <a href="hire us.html" class="block px-5 py-3 hover:bg-orange-900/30 hover:text-orange-300 transition-colors">Hire Us</a>
-              <a href="testimonial.html" class="block px-5 py-3 hover:bg-orange-900/30 hover:text-orange-300 transition-colors">Testimonial</a>
+            <div id="more-dropdown" class="absolute right-0 mt-1 w-56 bg-black/90 backdrop-blur-lg border border-orange-900/40 rounded-xl shadow-2xl py-2 hidden opacity-0 scale-95 transition-all duration-200" data-rcontent="e21">
+              <a href="team.html" class="block px-5 py-3 hover:bg-orange-900/30 hover:text-orange-300 transition-colors" data-rcontent="e22">Team</a>
+              <a href="hire us.html" class="block px-5 py-3 hover:bg-orange-900/30 hover:text-orange-300 transition-colors" data-rcontent="e23">Hire Us</a>
+              <a href="testimonial.html" class="block px-5 py-3 hover:bg-orange-900/30 hover:text-orange-300 transition-colors" data-rcontent="e24">Testimonial</a>
             </div>
           </div>
 
           <!-- CTA Button -->
-          <a href="contact.html" class="ml-4 px-6 py-2.5 bg-gradient-to-r from-orange-600 to-orange-500 text-white font-semibold rounded-full shadow-lg shadow-orange-600/30 hover:shadow-orange-600/50 hover:scale-105 transition-all duration-300">
+          <a href="contact.html" class="ml-4 px-6 py-2.5 bg-gradient-to-r from-orange-600 to-orange-500 text-white font-semibold rounded-full shadow-lg shadow-orange-600/30 hover:shadow-orange-600/50 hover:scale-105 transition-all duration-300" data-rcontent="e25">
             Contact Us
           </a>
         </nav>
 
         <!-- Mobile Hamburger Button -->
-        <button id="mobile-toggle" class="lg:hidden text-white focus:outline-none">
+        <button id="mobile-toggle" class="lg:hidden text-white focus:outline-none" data-rcontent="e26">
           <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
           </svg>
@@ -183,25 +183,25 @@
   </header>
 
   <!-- ==================== MOBILE MENU (added – required for your JS to work) ==================== -->
-  <div id="mobile-menu" class="fixed top-0 right-0 h-full w-[85%] max-w-[320px] bg-black/95 backdrop-blur-xl translate-x-full transition-transform duration-300 z-[9999] lg:hidden overflow-y-auto">
-    <div class="p-6 flex flex-col h-full text-white">
-      <button id="mobile-close" class="self-end text-4xl font-light mb-8 hover:text-orange-400 transition">&times;</button>
+  <div id="mobile-menu" class="fixed top-0 right-0 h-full w-[85%] max-w-[320px] bg-black/95 backdrop-blur-xl translate-x-full transition-transform duration-300 z-[9999] lg:hidden overflow-y-auto" data-rcontent="e27">
+    <div class="p-6 flex flex-col h-full text-white" data-rcontent="e28">
+      <button id="mobile-close" class="self-end text-4xl font-light mb-8 hover:text-orange-400 transition" data-rcontent="e29">&times;</button>
       
       <nav class="flex flex-col gap-6 text-lg font-medium">
-        <a href="index.html" class="hover:text-orange-400 transition py-2">Home</a>
-        <a href="services.html" class="hover:text-orange-400 transition py-2">Services</a>
-        <a href="portfolio.html" class="hover:text-orange-400 transition py-2">Portfolio</a>
-        <a href="pricing.html" class="hover:text-orange-400 transition py-2">Pricing</a>
-        <a href="about.html" class="hover:text-orange-400 transition py-2">About</a>
-        <a href="blog.html" class="hover:text-orange-400 transition py-2">Blog</a>
+        <a href="index.html" class="hover:text-orange-400 transition py-2" data-rcontent="e30">Home</a>
+        <a href="services.html" class="hover:text-orange-400 transition py-2" data-rcontent="e31">Services</a>
+        <a href="portfolio.html" class="hover:text-orange-400 transition py-2" data-rcontent="e32">Portfolio</a>
+        <a href="pricing.html" class="hover:text-orange-400 transition py-2" data-rcontent="e33">Pricing</a>
+        <a href="about.html" class="hover:text-orange-400 transition py-2" data-rcontent="e34">About</a>
+        <a href="blog.html" class="hover:text-orange-400 transition py-2" data-rcontent="e35">Blog</a>
         
-        <div class="border-t border-orange-900/40 my-4 pt-4">
-          <a href="team.html" class="hover:text-orange-400 transition block py-2">Team</a>
-          <a href="hire us.html" class="hover:text-orange-400 transition block py-2">Hire Us</a>
-          <a href="testimonial.html" class="hover:text-orange-400 transition block py-2">Testimonial</a>
+        <div class="border-t border-orange-900/40 my-4 pt-4" data-rcontent="e36">
+          <a href="team.html" class="hover:text-orange-400 transition block py-2" data-rcontent="e37">Team</a>
+          <a href="hire us.html" class="hover:text-orange-400 transition block py-2" data-rcontent="e38">Hire Us</a>
+          <a href="testimonial.html" class="hover:text-orange-400 transition block py-2" data-rcontent="e39">Testimonial</a>
         </div>
         
-        <a href="contact.html" class="mt-auto inline-block px-8 py-4 bg-gradient-to-r from-orange-600 to-orange-500 rounded-full text-center font-semibold hover:scale-105 transition">
+        <a href="contact.html" class="mt-auto inline-block px-8 py-4 bg-gradient-to-r from-orange-600 to-orange-500 rounded-full text-center font-semibold hover:scale-105 transition" data-rcontent="e40">
           Contact Us
         </a>
       </nav>
@@ -209,27 +209,27 @@
   </div>
 
   <!-- Mobile menu overlay (dark background when open) -->
-  <div id="overlay" class="fixed inset-0 bg-black/60 hidden z-[9998] lg:hidden"></div>
+  <div id="overlay" class="fixed inset-0 bg-black/60 hidden z-[9998] lg:hidden" data-rcontent="e41"></div>
   <!-- ==================== END MOBILE MENU ==================== -->
 
-  <main class="relative z-10 pt-8 pb-20">
-    <div class="container mx-auto px-6">
-      <p class="text-xl text-center text-gray-300 mb-12 max-w-3xl mx-auto">
+  <main class="relative z-10 pt-8 pb-20" data-rcontent="e42">
+    <div class="container mx-auto px-6" data-rcontent="e43">
+      <p class="text-xl text-center text-gray-300 mb-12 max-w-3xl mx-auto" data-rcontent="e44">
         Daily insights to help you grow — one topic at a time.
       </p>
 
       <!-- Today's Featured Post -->
-      <div class="max-w-4xl mx-auto mb-20">
-        <h2 class="text-3xl font-bold flame-gradient mb-8 text-center">Today's Insight</h2>
+      <div class="max-w-4xl mx-auto mb-20" data-rcontent="e45">
+        <h2 class="text-3xl font-bold flame-gradient mb-8 text-center" data-rcontent="e46">Today's Insight</h2>
         <div id="daily-post" class="blog-card"></div>
       </div>
 
       <!-- Recent Posts -->
-      <div class="max-w-6xl mx-auto">
-        <h2 class="text-3xl font-bold flame-gradient mb-10 text-center">Recent Posts</h2>
+      <div class="max-w-6xl mx-auto" data-rcontent="e47">
+        <h2 class="text-3xl font-bold flame-gradient mb-10 text-center" data-rcontent="e48">Recent Posts</h2>
         <div id="recent-posts" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
-        <div class="text-center mt-12">
-          <button id="load-more" class="btn-flame text-white px-10 py-5 rounded-xl text-xl font-bold hover:shadow-xl transition">
+        <div class="text-center mt-12" data-rcontent="e49">
+          <button id="load-more" class="btn-flame text-white px-10 py-5 rounded-xl text-xl font-bold hover:shadow-xl transition" data-rcontent="e50">
             Load More
           </button>
         </div>
@@ -245,16 +245,21 @@
     </div>
   </div>
 
-  <footer class="bg-black text-white py-12 border-t border-orange-900/50 relative z-10">
-    <div class="container mx-auto px-6 text-center">
-      <img src="Ruach favicon.png" alt="Ruacheon" class="h-20 mx-auto mb-6 opacity-90"/>
-      <p class="text-orange-400 font-medium text-lg mb-3">RUACHEON – TIMELESS TECH</p>
-      <p class="text-gray-400 mb-8">Web • Landing Pages • Graphics • Logos • Email Marketing</p>
-      <p class="text-sm text-gray-600">© 2026 Ruacheon. All rights reserved.</p>
+  <footer class="bg-black text-white py-12 border-t border-orange-900/50 relative z-10" data-rcontent="e51">
+    <div class="container mx-auto px-6 text-center" data-rcontent="e52">
+      <img src="Ruach favicon.png" alt="Ruacheon" class="h-20 mx-auto mb-6 opacity-90" data-rcontent="e53"/>
+      <p class="text-orange-400 font-medium text-lg mb-3" data-rcontent="e54">RUACHEON – TIMELESS TECH</p>
+      <p class="text-gray-400 mb-8" data-rcontent="e55">Web • Landing Pages • Graphics • Logos • Email Marketing</p>
+      <p class="text-sm text-gray-600" data-rcontent="e56">© 2026 Ruacheon. All rights reserved.</p>
     </div>
   </footer>
 
+
+  <script src="/ruacheon-cms/config.js"></script>
+  <script src="/ruacheon-cms/client.js"></script>
+  <script src="/ruacheon-cms/content.js"></script>
   <script>
+    (async () => {
     // Topics cycle
     const topics = [
       { name: "Web Design", color: "from-blue-600 to-indigo-700", img: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1200" },
@@ -305,6 +310,20 @@
       }
     ];
 
+    const originalDefaults = ["/Web/Web%201.png", "/Web/Web%202.png", "/images/Graphics%2010.png", "/images/Graphics%2011.jpg", "/Email%20Marketing/Bro2.jpg", "/images/Graphics%2012.jpg", "/Web/Web%203.png"];
+    const safeImage=(v,i)=>{if(!v)return originalDefaults[i%7];try{const u=new URL(v,location.origin+'/');return ['https:','http:'].includes(u.protocol)?u.href:originalDefaults[i%7];}catch{return originalDefaults[i%7];}};
+    const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    topics.forEach((t,i)=>{t.img=originalDefaults[i];});
+    document.addEventListener('error',e=>{const img=e.target;if(img instanceof HTMLImageElement&&img.closest('#daily-post,#recent-posts,#blog-modal-content')&&!img.dataset.ruachFallback){img.dataset.ruachFallback='1';img.src='/Ruach%20favicon.png';}},true);
+    const settings=await window.RuachContent.ready;
+    if(Array.isArray(settings.blogPosts)){
+      const list=settings.blogPosts.filter(p=>p.active===true&&p.title&&p.body);
+      if(list.length){
+        const palette=topics.map(t=>t.color);
+        topics.splice(0,topics.length,...list.map((p,i)=>({name:String(p.category||'Insights'),color:palette[i%palette.length],img:safeImage(p.image,i)})));
+        articles.splice(0,articles.length,...list.map(p=>({title:String(p.title),short:String(p.summary||''),full:String(p.body)})));
+      }
+    }
     // Date & cycle logic
     const today = new Date();
     const start = new Date('2025-01-01');
@@ -314,20 +333,21 @@
     const post = articles[index];
     const dateStr = today.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
 
+    window.openFullPost=openFullPost; window.closeModal=closeModal;
     // Render today's post
     document.getElementById('daily-post').innerHTML = `
       <div class="p-6 md:p-10 blog-card" onclick="openFullPost(${index}, '${dateStr}')">
-        <img src="${topic.img}" alt="${topic.name}" class="w-full rounded-xl shadow-2xl mb-8 object-cover h-48 md:h-72">
+        <img src="${esc(topic.img)}" alt="${esc(topic.name)}" class="w-full rounded-xl shadow-2xl mb-8 object-cover h-48 md:h-72">
         <span class="inline-block px-4 py-1 rounded-full text-sm font-medium bg-gradient-to-r ${topic.color} text-white mb-6">
-          ${dateStr} • ${topic.name}
+          ${dateStr} • ${esc(topic.name)}
         </span>
         <div class="flex items-center text-sm text-gray-400 mb-4">
           <span>By Ruacheon Team</span>
           <span class="mx-2">•</span>
           <span>${dateStr}</span>
         </div>
-        <h2 class="text-3xl md:text-4xl font-bold flame-gradient mb-6">${post.title}</h2>
-        <p class="text-lg text-gray-300 leading-relaxed mb-8">${post.short}</p>
+        <h2 class="text-3xl md:text-4xl font-bold flame-gradient mb-6">${esc(post.title)}</h2>
+        <p class="text-lg text-gray-300 leading-relaxed mb-8">${esc(post.short)}</p>
         <span class="text-orange-400 font-medium hover:underline">Read Full Article →</span>
       </div>
     `;
@@ -352,17 +372,17 @@
         const card = document.createElement('div');
         card.className = 'blog-card p-6';
         card.innerHTML = `
-          <img src="${pastTopic.img}" alt="${pastTopic.name}" class="w-full rounded-xl mb-6 object-cover h-40">
+          <img src="${esc(pastTopic.img)}" alt="${esc(pastTopic.name)}" class="w-full rounded-xl mb-6 object-cover h-40">
           <span class="inline-block px-3 py-1 rounded-full text-xs font-medium bg-gradient-to-r ${pastTopic.color} text-white mb-4">
-            ${pastDateStr} • ${pastTopic.name}
+            ${pastDateStr} • ${esc(pastTopic.name)}
           </span>
           <div class="flex items-center text-xs text-gray-400 mb-3">
             <span>By Ruacheon Team</span>
             <span class="mx-2">•</span>
             <span>${pastDateStr}</span>
           </div>
-          <h3 class="text-xl font-bold flame-gradient mb-4">${pastPost.title}</h3>
-          <p class="text-gray-400 text-sm mb-6 line-clamp-3">${pastPost.short}</p>
+          <h3 class="text-xl font-bold flame-gradient mb-4">${esc(pastPost.title)}</h3>
+          <p class="text-gray-400 text-sm mb-6 line-clamp-3">${esc(pastPost.short)}</p>
           <span class="text-orange-400 text-sm hover:underline cursor-pointer" onclick="openFullPost(${pastIndex}, '${pastDateStr}')">Read More →</span>
         `;
         card.onclick = () => openFullPost(pastIndex, pastDateStr);
@@ -388,18 +408,18 @@
 
       document.getElementById('blog-modal-content').innerHTML = `
         <button id="blog-close" class="absolute top-4 right-6 text-5xl font-light hover:text-orange-400 transition">×</button>
-        <img src="${topic.img}" alt="${topic.name}" class="modal-image">
+        <img src="${esc(topic.img)}" alt="${esc(topic.name)}" class="modal-image">
         <span class="inline-block px-4 py-1 rounded-full text-sm font-medium bg-gradient-to-r ${topic.color} text-white mb-6">
-          ${date} • ${topic.name}
+          ${date} • ${esc(topic.name)}
         </span>
         <div class="flex items-center text-sm text-gray-400 mb-6">
           <span>By Ruacheon Team</span>
           <span class="mx-2">•</span>
           <span>${date}</span>
         </div>
-        <h2 class="text-3xl md:text-5xl font-bold flame-gradient mb-8">${post.title}</h2>
+        <h2 class="text-3xl md:text-5xl font-bold flame-gradient mb-8">${esc(post.title)}</h2>
         <div class="text-lg md:text-xl text-gray-200 leading-relaxed whitespace-pre-line mb-12">
-          ${post.full}
+          ${esc(post.full)}
         </div>
 
         <!-- Share Buttons -->
@@ -448,6 +468,7 @@
       document.getElementById('blog-modal').style.display = 'none';
       document.body.style.overflow = '';
     }
+    })().catch(e=>console.error("Blog could not load",e));
   </script>
 
   <script>

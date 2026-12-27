@@ -9,9 +9,10 @@
   const cell=(row,text)=>{const c=row.insertCell();c.textContent=text;return c;};
   const safeURL=value=>{if(!value)return '';try{const url=new URL(value,location.origin+'/');return ['http:','https:'].includes(url.protocol)?url.href:'';}catch{return '';}};
   const auth=(path,opts={})=>api.request(path,{...opts,token});
-  function loggedOut(){token='';sessionStorage.removeItem('ruach_session');$('workspace').hidden=true;$('logout').hidden=true;$('login-panel').hidden=false;records=[];}
+  window.RuachAdmin={request:auth};
+  function loggedOut(){token='';sessionStorage.removeItem('ruach_session');$('workspace').hidden=true;$('logout').hidden=true;$('login-panel').hidden=false;records=[];window.dispatchEvent(new Event('ruach-logged-out'));}
   async function verify(){const admins=await auth('/rest/v1/ruach_admins?select=user_id');if(!Array.isArray(admins)||admins.length!==1)throw Error('This account is not authorised to manage Ruacheon.');}
-  async function enter(){await verify();$('login-panel').hidden=true;$('workspace').hidden=false;$('logout').hidden=false;await refresh();}
+  async function enter(){await verify();$('login-panel').hidden=true;$('workspace').hidden=false;$('logout').hidden=false;await refresh();window.dispatchEvent(new Event('ruach-admin-ready'));}
   login.addEventListener('submit',async e=>{e.preventDefault();const btn=login.querySelector('button');btn.disabled=true;notice('Signing in…');try{const data=await api.request('/auth/v1/token?grant_type=password',{method:'POST',body:{email:$('email').value,password:$('password').value}});token=data.access_token;if(!token)throw Error('Sign in failed');await enter();sessionStorage.setItem('ruach_session',token);login.reset();notice('');}catch(err){loggedOut();notice(err.message);}finally{btn.disabled=false;}});
   $('logout').onclick=async()=>{try{await auth('/auth/v1/logout',{method:'POST'});}catch{}loggedOut();notice('Signed out.');};
   async function refresh(){records=await auth('/rest/v1/ruach_projects?select=*&order=sort_order.asc,id.asc');if(!Array.isArray(records))throw Error('Unable to load projects');render();}
