@@ -4,7 +4,7 @@
  function safeUrl(value){
    const s=String(value??'').trim();
    // Paystack's public, reusable payment-page URL only; no secrets, queries or arbitrary websites.
-   return /^https:\/\/paystack\.com\/pay\/[A-Za-z0-9_-]+\/?$/.test(s)&&s.length<=500?s:'';
+   return /^https:\/\/paystack\.(?:com|shop)\/pay\/[A-Za-z0-9_-]+\/?$/.test(s)&&s.length<=500?s:'';
  }
  function minor(value){
    const s=String(value??'').trim();
