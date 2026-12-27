@@ -8,7 +8,7 @@
  let page='index.html',state={},fields=[],frame=null,mode='overview',dirty=false,busy=false,baseline={},selected='',status=null,seq=0;
  const msg=t=>{if(status)status.textContent=t;};
  const mark=()=>{dirty=true;msg('Unsaved changes. Click Publish changes to update the live website.');};
- function confirmLeave(){return !window.RuachAccount.busy()&&!busy&&(!dirty||confirm('Discard unpublished changes?'));}
+ function confirmLeave(){return (mode!=='invoices'||window.RuachInvoices.canLeave())&&!window.RuachAccount.busy()&&!busy&&(!dirty||confirm('Discard unpublished changes?'));}
  function input(parent,label,val,change,opt={}){
   const wrap=el('label',label);let f=el(opt.multi?'textarea':'input');if(opt.multi)f.rows=opt.rows||4;else f.type=opt.type||'text';
   f.value=val??'';f.oninput=()=>{change(f.value);mark();};wrap.append(f);parent.append(wrap);
@@ -30,10 +30,11 @@
   catch(e){msg('Could not publish: '+e.message);}finally{busy=false;}
  }
  async function open(next,p){
-  if(!confirmLeave())return;if(mode==='account')window.RuachAccount.close();const ticket=++seq;mode=next;dirty=false;
-  for(const k of ['overview','portfolio','pages','blog','account']){const tab=$('tab-'+k);if(k===mode)tab.setAttribute('aria-current','page');else tab.removeAttribute('aria-current');}
-  $('overview-workspace').hidden=mode!=='overview';$('portfolio-workspace').hidden=mode!=='portfolio';root.hidden=!['pages','blog'].includes(mode);$('account-workspace').hidden=mode!=='account';
+  if(!confirmLeave())return;if(mode==='account')window.RuachAccount.close();if(mode==='invoices')window.RuachInvoices.close();const ticket=++seq;mode=next;dirty=false;
+  for(const k of ['overview','portfolio','pages','blog','invoices','account']){const tab=$('tab-'+k);if(k===mode)tab.setAttribute('aria-current','page');else tab.removeAttribute('aria-current');}
+  $('overview-workspace').hidden=mode!=='overview';$('portfolio-workspace').hidden=mode!=='portfolio';root.hidden=!['pages','blog'].includes(mode);$('account-workspace').hidden=mode!=='account';$('invoices-workspace').hidden=mode!=='invoices';
   closeDrawer(false);
+  if(mode==='invoices'){root.replaceChildren();window.scrollTo(0,0);window.RuachInvoices.open();return;}
   if(mode==='account'){root.replaceChildren();window.scrollTo(0,0);window.RuachAccount.open();return;}
   if(mode==='portfolio'||mode==='overview'){root.replaceChildren();window.scrollTo(0,0);return;}
   page=mode==='blog'?'blog.html':p||'index.html';state={};busy=true;
@@ -100,10 +101,10 @@
  toggle.onclick=()=>drawerOpen?closeDrawer():openDrawer();closeButton.onclick=()=>closeDrawer();backdrop.onclick=()=>closeDrawer();
  compact.addEventListener('change',()=>closeDrawer(false));
  document.addEventListener('keydown',e=>{if(!drawerOpen)return;if(e.key==='Escape'){e.preventDefault();closeDrawer();}else if(e.key==='Tab'){const focusable=[...drawer.querySelectorAll('button,a[href]')].filter(n=>!n.hidden);if(e.shiftKey&&document.activeElement===focusable[0]){e.preventDefault();focusable.at(-1).focus();}else if(!e.shiftKey&&document.activeElement===focusable.at(-1)){e.preventDefault();focusable[0].focus();}}});
- for(const k of ['overview','portfolio','pages','blog','account'])$('tab-'+k).onclick=()=>open(k);
+ for(const k of ['overview','portfolio','pages','blog','invoices','account'])$('tab-'+k).onclick=()=>open(k);
  document.querySelectorAll('[data-module]').forEach(b=>b.onclick=()=>open(b.dataset.module));
  window.addEventListener('ruach-admin-ready',()=>{toggle.hidden=false;document.body.dataset.authenticated='true';});
- window.addEventListener('ruach-logged-out',()=>{seq++;window.RuachAccount.close();$('account-workspace').hidden=true;mode='overview';state={};dirty=false;busy=false;closeDrawer(false);delete document.body.dataset.authenticated;toggle.hidden=true;root.replaceChildren();root.hidden=true;$('overview-workspace').hidden=false;$('portfolio-workspace').hidden=true;for(const k of ['overview','portfolio','pages','blog','account']){const tab=$('tab-'+k);if(k==='overview')tab.setAttribute('aria-current','page');else tab.removeAttribute('aria-current');}});
+ window.addEventListener('ruach-logged-out',()=>{seq++;window.RuachInvoices.close();$('invoices-workspace').hidden=true;window.RuachAccount.close();$('account-workspace').hidden=true;mode='overview';state={};dirty=false;busy=false;closeDrawer(false);delete document.body.dataset.authenticated;toggle.hidden=true;root.replaceChildren();root.hidden=true;$('overview-workspace').hidden=false;$('portfolio-workspace').hidden=true;for(const k of ['overview','portfolio','pages','blog','invoices','account']){const tab=$('tab-'+k);if(k==='overview')tab.setAttribute('aria-current','page');else tab.removeAttribute('aria-current');}});
  document.addEventListener('DOMContentLoaded',()=>{const theme=document.querySelector('.ruach-theme-toggle');if(theme)$('theme-slot').append(theme);});
- window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue='';}});
+ window.addEventListener('beforeunload',e=>{if(dirty||window.RuachInvoices.isDirty()){e.preventDefault();e.returnValue='';}});
 })();
