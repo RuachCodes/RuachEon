@@ -1,0 +1,21 @@
+.ruach-theme-toggle{position:fixed;bottom:16px;left:16px;z-index:45;border:1px solid #e76a28;border-radius:999px;background:#181818;color:#fff;padding:9px 15px;font:600 13px system-ui;box-shadow:0 4px 16px #0004;cursor:pointer}
+.ruach-theme-toggle:focus-visible{outline:3px solid #ff9a4b;outline-offset:3px}
+.ruach-group-title{grid-column:1/-1;font-size:1.5rem;font-weight:750;margin:1.2rem 0 0;color:#ff8c00}
+html[data-ruach-theme="light"]{color-scheme:light}
+html[data-ruach-theme="light"] body{background:#fff7ef !important;color:#30231c !important}
+html[data-ruach-theme="light"] .video-overlay{background:rgba(255,248,239,.92)!important}
+html[data-ruach-theme="light"] :is(header,footer,#mobile-menu,#more-dropdown){background:#fffaf5!important;color:#30231c!important}
+html[data-ruach-theme="light"] :is(header,footer,#mobile-menu,#more-dropdown) :is(nav,a,button,p,span):not(.btn-flame){color:#30231c}
+html[data-ruach-theme="light"] :is(section,[class*="bg-gray-900"],[class*="bg-gray-950"],.testimonial-card,.service-card,.pricing-card,.blog-card,.team-card,.category-card){background-color:#fff4e8!important;color:#30231c!important}
+html[data-ruach-theme="light"] section[class*="bg-gradient"]{background-image:none!important}
+html[data-ruach-theme="light"] :is(h1,h2,h3,h4):not(.flame-gradient){color:#342419}
+html[data-ruach-theme="light"] :is(.text-gray-200,.text-gray-300,.text-gray-400,.text-gray-600){color:#665043!important}
+html[data-ruach-theme="light"] .text-orange-300{color:#a8430e}
+html[data-ruach-theme="light"] :is(input,textarea,select){background:#fff!important;color:#30231c!important;border-color:#d4bba5!important}
+html[data-ruach-theme="light"] :is(.overlay,#lightbox,#lightbox *){color:#fff!important}
+html[data-ruach-theme="light"] .overlay :is(h3,p){color:#fff!important}
+html[data-ruach-theme="light"] .ruach-theme-toggle{background:#fff;color:#82330b}
+html[data-ruach-theme="light"] :is(.team-member-card,.comments-placeholder){background:#fffaf5!important;color:#30231c!important}
+html[data-ruach-theme="light"] section .text-white:not(.btn-flame):not(.btn-consult):not(.overlay *){color:#30231c}
+html[data-ruach-theme="light"] :is(.btn-flame,.btn-consult){color:#fff!important}
+html[data-ruach-theme="light"] .ruach-group-title{color:#a8430e}

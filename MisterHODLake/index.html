@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en" data-ruach-theme="dark">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Ruacheon | Portfolio management</title><link rel="icon" href="/Ruach%20favicon.png"><link rel="stylesheet" href="/ruacheon-cms/dashboard.css"><link rel="stylesheet" href="/ruacheon-cms/theme.css"><script src="/ruacheon-cms/theme.js"></script><script src="/ruacheon-cms/config.js"></script><script src="/ruacheon-cms/client.js"></script><script defer src="/ruacheon-cms/dashboard.js"></script></head>
+<body>
+<header class="top"><a class="brand" href="/"><img src="/Ruach%20favicon.png" alt=""> <span>RUACHEON<small>TIMELESS TECH</small></span></a><a href="/" class="navlink">View website ↗</a><button id="logout" hidden>Sign out</button></header>
+<main>
+<section id="login-panel" class="login panel">
+<h1>Sign in</h1><p>Manage your Ruacheon portfolio.</p>
+<form id="login-form"><label>Email<input id="email" type="email" autocomplete="username" required></label><label>Password<input id="password" type="password" autocomplete="current-password" required></label><button class="primary" type="submit">Sign in</button></form>
+</section>
+<div id="notice" role="status" aria-live="polite"></div>
+<section id="workspace" hidden>
+<div class="heading"><div><h1>Portfolio</h1><p>Manage your work across each existing service category.</p></div><button id="new" class="primary">+ Add project</button></div>
+<div class="stats" id="stats"></div>
+<div class="panel">
+<div class="toolbar"><label>Category<select id="category-filter"><option value="">All categories</option><option value="web">Web design</option><option value="graphics">Graphics & logos</option><option value="email">Email marketing</option><option value="video">Video editing</option></select></label><label>Group<select id="group-filter"><option value="">All groups</option></select></label><label>Search<input id="search" type="search" placeholder="Find a project"></label><button id="reload">Refresh</button></div>
+<div class="tablewrap"><table><thead><tr><th>Project</th><th>Category / group</th><th>Order</th><th>Status</th><th>Actions</th></tr></thead><tbody id="projects"></tbody></table></div><p id="empty" hidden>No projects match your filters.</p>
+</div>
+</section>
+</main>
+<dialog id="editor"><form id="project-form" class="panel"><div class="heading"><h2 id="editor-heading">Add project</h2><button type="button" id="close-editor" aria-label="Close">×</button></div>
+<div id="form-message" role="status"></div>
+<div class="fields">
+<label>Project title<input name="title" required maxlength="160"></label>
+<label>Category<select name="category" required><option value="web">Web design</option><option value="graphics">Graphics & logos</option><option value="email">Email marketing</option><option value="video">Video editing</option></select></label>
+<label>Group<input name="group_name" list="groups" placeholder="e.g. E-commerce, Branding"><datalist id="groups"></datalist></label>
+<label>Display order<input name="sort_order" type="number" step="1" min="0" required value="1"></label>
+<label class="wide">Description<textarea name="description" rows="3"></textarea></label>
+<label class="wide">Image or direct video URL<input name="media_url" required placeholder="Existing asset path or https://…"><small>Upload or paste a direct media link.</small><input id="media-upload" type="file" accept="image/jpeg,image/png,image/webp,image/gif,video/mp4"></label>
+<label class="wide">Full-size image URL (optional)<input name="preview_url" placeholder="Defaults to main media"></label>
+<label class="wide">Video thumbnail URL (optional)<input name="poster_url"><input id="poster-upload" type="file" accept="image/jpeg,image/png,image/webp,image/gif"></label>
+<label>Image alt text<input name="alt_text"></label><label>Live website URL (optional)<input name="live_url" placeholder="https://…"></label>
+<label class="check"><input name="published" type="checkbox" checked> Visible on website</label>
+</div><div class="actions"><button type="button" id="cancel-editor">Cancel</button><button class="primary" type="submit" id="save">Save project</button></div>
+</form></dialog>
+</body></html>
