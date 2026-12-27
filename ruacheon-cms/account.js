@@ -26,7 +26,7 @@
     }
   }
   $('account-retry').onclick=open;
-  $('username-form').onsubmit=e=>{e.preventDefault();const username=$('account-username').value.trim();if(username.length<2||username.length>40){message('username-status','Enter a username between 2 and 40 characters.','error');return;}action('username-status',async ticket=>{const data=await req('/auth/v1/user',{method:'PUT',body:{data:{username}}});if(ticket!==generation)return;paint(data);message('username-status','Username updated.','success');});};
+  $('username-form').onsubmit=e=>{e.preventDefault();const username=$('account-username').value.trim();if(username.length<2||username.length>40||username.includes('@')){message('username-status','Enter a username between 2 and 40 characters without @.','error');return;}action('username-status',async ticket=>{const data=await req('/auth/v1/user',{method:'PUT',body:{data:{username}}});if(ticket!==generation)return;paint(data);message('username-status','Username updated.','success');});};
   $('email-form').onsubmit=e=>{e.preventDefault();if(!user)return;const email=$('account-new-email').value.trim();const password=$('email-current-password').value;if(email.toLowerCase()===user.email.toLowerCase()){message('email-status','Enter a different email address.','error');return;}action('email-status',async ticket=>{
     const url=location.origin+'/MisterHODLake';
     const data=await fresh(password,ticket,token=>api.request('/auth/v1/user?redirect_to='+encodeURIComponent(url),{method:'PUT',token,body:{email}}));
