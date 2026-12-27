@@ -70,3 +70,14 @@
  body.invoice-print .paper-table thead{display:table-header-group}body.invoice-print .paper-table tr,body.invoice-print .paper-header,body.invoice-print .paper-parties,body.invoice-print .paper-meta,body.invoice-print .paper-totals{break-inside:avoid}
  body.invoice-print .paper-totals{width:270px}body.invoice-print .paper-footer{break-inside:avoid}
 }
+
+/* Phase 5: private billing workspace */
+.billing-controls{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:12px 0;padding:14px}
+.billing-controls select,.billing-controls input{flex:1 1 230px;width:auto;min-width:0}.billing-controls p{flex-basis:100%;overflow-wrap:anywhere}
+.billing-summary{display:flex;flex-direction:column;gap:12px;margin:18px 0 25px}.billing-summary>select{max-width:260px}
+.billing-currency{display:grid;gap:9px}.billing-currency h3{color:var(--muted)}
+.billing-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:10px}.billing-stat{display:grid;gap:7px;padding:16px}.billing-stat strong{font-size:clamp(17px,2vw,23px);overflow-wrap:anywhere}.billing-stat:nth-child(2) strong{color:var(--green)}.billing-stat:nth-child(3) strong{color:var(--accent)}.billing-stat:nth-child(4) strong{color:var(--danger)}
+.billing-client-list{margin:15px 0}.billing-client-list h2{margin-bottom:10px}.billing-payment-list{display:grid;gap:8px}.billing-payment-row{padding:12px;border:1px solid var(--border);border-radius:10px;display:grid;gap:8px;overflow-wrap:anywhere}.billing-payment-row button{justify-self:start}
+.invoice-badge[data-state="Paid"]{background:var(--green-bg);color:var(--green)}.invoice-badge[data-state="Overdue"],.invoice-badge[data-state="Invalid"]{color:var(--danger)}.invoice-badge[data-state="Pending"],.invoice-badge[data-state="Partially paid"]{background:var(--accent-soft);color:var(--accent)}
+@media(max-width:550px){.billing-controls{display:grid;grid-template-columns:minmax(0,1fr)}.billing-controls select,.billing-controls input{width:100%}.billing-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.billing-stat{padding:12px}.billing-stat strong{font-size:16px}}
+.billing-receipts{margin-bottom:16px;display:grid;gap:10px}.billing-receipts summary{cursor:pointer;font-weight:750}.billing-receipt{display:grid;gap:3px;padding:10px 0;border-bottom:1px solid var(--border);overflow-wrap:anywhere}.billing-receipt small{color:var(--muted)}.billing-chart-row{display:grid;grid-template-columns:35px minmax(0,1fr) minmax(95px,auto);align-items:center;gap:10px;font-size:12px}.billing-chart-row strong{text-align:right;overflow-wrap:anywhere}.billing-chart-track{height:9px;border-radius:6px;background:var(--surface-2);overflow:hidden}.billing-chart-track span{display:block;height:100%;background:var(--accent-bg);border-radius:6px}
