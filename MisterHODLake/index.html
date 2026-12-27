@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en" data-ruach-theme="dark">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Ruacheon | Website management</title><link rel="icon" href="/Ruach%20favicon.png"><link rel="stylesheet" href="/ruacheon-cms/dashboard.css"><script src="/ruacheon-cms/theme.js"></script><script src="/ruacheon-cms/config.js"></script><script src="/ruacheon-cms/client.js"></script><script defer src="/ruacheon-cms/dashboard.js"></script><link rel="stylesheet" href="/ruacheon-cms/content-admin.css"><script defer src="/ruacheon-cms/content-admin.js"></script></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Ruacheon | Website management</title><link rel="icon" href="/Ruach%20favicon.png"><link rel="stylesheet" href="/ruacheon-cms/dashboard.css"><script src="/ruacheon-cms/theme.js"></script><script src="/ruacheon-cms/config.js"></script><script src="/ruacheon-cms/client.js"></script><script defer src="/ruacheon-cms/dashboard.js"></script><link rel="stylesheet" href="/ruacheon-cms/content-admin.css"><script defer src="/ruacheon-cms/account.js"></script><script defer src="/ruacheon-cms/content-admin.js"></script></head>
 <body class="admin-app">
 <header class="top">
   <button type="button" id="menu-toggle" class="icon-button menu-toggle" aria-controls="cms-navigation" aria-expanded="false" aria-label="Open navigation" hidden><span class="hamburger" aria-hidden="true"></span></button>
@@ -23,6 +23,7 @@
     <button id="tab-portfolio" type="button"><span class="nav-icon" aria-hidden="true">▤</span> Portfolio</button>
     <button id="tab-pages" type="button"><span class="nav-icon" aria-hidden="true">▣</span> Website editor</button>
     <button id="tab-blog" type="button"><span class="nav-icon" aria-hidden="true">✎</span> Blog manager</button>
+    <button id="tab-account" type="button"><span class="nav-icon" aria-hidden="true">⚙</span> Account settings</button>
     <div class="sidebar-bottom"><a href="/" target="_blank" rel="noopener">View live website <span aria-hidden="true">↗</span></a></div>
   </nav>
   <div class="workspace-content">
@@ -34,6 +35,7 @@
         <button type="button" data-module="portfolio" class="module-card"><span class="module-icon" aria-hidden="true">▤</span><strong>Portfolio</strong><span>Organize projects, upload media and manage categories.</span><b>Manage projects →</b></button>
         <button type="button" data-module="pages" class="module-card"><span class="module-icon" aria-hidden="true">▣</span><strong>Website editor</strong><span>Edit the content, links, media and sections on your pages.</span><b>Edit website →</b></button>
         <button type="button" data-module="blog" class="module-card"><span class="module-icon" aria-hidden="true">✎</span><strong>Blog manager</strong><span>Manage article drafts, cover images and the daily rotation.</span><b>Manage articles →</b></button>
+        <button type="button" data-module="account" class="module-card"><span class="module-icon" aria-hidden="true">⚙</span><strong>Account settings</strong><span>Manage your username, email and password.</span><b>Manage account →</b></button>
       </div>
       <div class="section-head"><h2>Portfolio by category</h2><button type="button" data-module="portfolio">View all →</button></div>
       <div class="stats" id="overview-categories"></div>
@@ -55,6 +57,38 @@
       </div>
     </section>
     <div id="content-workspace" hidden></div>
+    <section id="account-workspace" hidden aria-labelledby="account-heading">
+      <div class="heading"><div><div class="eyebrow">RUACHEON / ACCOUNT</div><h1 id="account-heading">Account settings</h1><p>Manage your personal admin profile and sign-in details.</p></div></div>
+      <div class="panel account-summary">
+        <span class="account-avatar" id="account-avatar" aria-hidden="true">R</span>
+        <div><h2 id="account-name">Administrator</h2><p id="account-current-email"></p><p id="account-pending-email" hidden></p></div>
+        <span class="status-pill account-role">Administrator</span>
+      </div>
+      <p id="account-status" class="account-status" role="status" aria-live="polite"></p>
+      <button id="account-retry" type="button" hidden>Reload account</button>
+      <div class="account-grid" id="account-forms" hidden>
+        <form id="username-form" class="panel account-card">
+          <div><h2>Username</h2><p>The name displayed in your admin dashboard. You still sign in with your email address.</p></div>
+          <label>Username<input id="account-username" autocomplete="nickname" maxlength="40" minlength="2" required placeholder="Your username"></label>
+          <button type="submit" class="primary">Save username</button><p class="account-status" id="username-status" role="status" aria-live="polite"></p>
+        </form>
+        <form id="email-form" class="panel account-card">
+          <div><h2>Change email</h2><p>Update the email you use to sign in. Confirm the change using the links sent by Supabase.</p></div>
+          <label>New email address<input id="account-new-email" type="email" autocomplete="email" required placeholder="you@example.com"></label>
+          <label>Current password<input id="email-current-password" type="password" autocomplete="current-password" required></label>
+          <button type="submit" class="primary">Request email change</button><p class="account-status" id="email-status" role="status" aria-live="polite"></p>
+        </form>
+        <form id="password-form" class="panel account-card">
+          <div><h2>Change password</h2><p>Choose a strong new password. You will be signed out after updating it.</p></div>
+          <label>Current password<input id="account-old-password" type="password" autocomplete="current-password" required></label>
+          <label>New password<input id="account-new-password" type="password" autocomplete="new-password" minlength="12" required></label>
+          <label>Confirm new password<input id="account-confirm-password" type="password" autocomplete="new-password" minlength="12" required></label>
+          <small>Use at least 12 characters and a unique password.</small>
+          <label class="check"><input id="account-show-passwords" type="checkbox"> Show passwords</label>
+          <button type="submit" class="primary">Update password</button><p class="account-status" id="password-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
   </div>
 </section>
 </main>

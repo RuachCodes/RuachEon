@@ -105,3 +105,21 @@ dialog .heading{margin-bottom:17px}dialog .heading h2{font-size:23px}
 main{padding:20px 12px 38px}.heading{align-items:flex-start;flex-wrap:wrap;gap:14px;margin-bottom:18px}.heading>button{width:100%;min-height:43px}.heading p{font-size:13px}.panel{padding:14px}.stats{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:20px}.stat{padding:12px}.stat-top{font-size:11px;align-items:flex-start}.stat-icon{width:27px;height:27px;flex-basis:27px;font-size:16px}.stat strong{font-size:29px}.module-grid{grid-template-columns:1fr;gap:10px}.module-card{min-height:0!important}.section-head{margin-top:20px}.project-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.project-filters label:first-child{grid-column:1/-1}.project-filters button{width:100%}.project-panel{padding:13px}.project-grid{gap:12px}.results-head{margin-top:12px}.pagination{gap:5px}.pagination button{font-size:11px;padding:8px 6px}.fields{grid-template-columns:1fr}.wide{grid-column:auto}.login{padding:23px}.actions button{flex:1}.toolbar label{flex-basis:100%}}
 @media(max-width:360px){.brand img{display:none}.brand{font-size:11px}.brand small{font-size:7px}.top{gap:6px;padding:10px 9px}.top-actions{gap:4px}.logout,.ruach-theme-toggle{padding:7px 6px}.stat-top{gap:4px}.stat-icon{width:24px;height:24px;flex-basis:24px}.project-filters{grid-template-columns:1fr}.project-filters label:first-child{grid-column:auto}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
+
+/* Private account settings, using the dashboard's existing theme. */
+.account-summary{display:flex;align-items:center;gap:15px;margin-bottom:18px}
+.account-avatar{flex:0 0 56px;width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);font-size:24px;font-weight:800}
+.account-summary>div{flex:1;min-width:0}
+.account-role{position:static;white-space:normal;box-shadow:none}
+.account-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.account-card{display:grid;gap:16px}
+.account-card h2{margin-bottom:7px}
+.account-card p{font-size:13px}
+.account-card>button{justify-self:start}
+.account-status:not(:empty){font-size:13px;padding:12px;border-radius:10px;background:var(--accent-soft);color:var(--fg);overflow-wrap:anywhere}
+.account-status[data-kind=error]:not(:empty){color:var(--danger);border:1px solid var(--danger)}
+.account-status[data-kind=success]:not(:empty){color:var(--green);background:var(--green-bg)}
+.account-status:empty{display:none}
+#account-status:not(:empty),#account-retry{margin-bottom:16px}
+@media(max-width:850px){.account-grid{grid-template-columns:1fr}}
+@media(max-width:650px){.account-summary{flex-wrap:wrap;gap:10px}.account-avatar{width:45px;height:45px;flex-basis:45px;font-size:20px}.account-role{margin-left:55px}.account-card>button{width:100%}}
