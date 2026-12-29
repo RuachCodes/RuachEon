@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en" data-ruach-theme="dark">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Ruacheon | Website management</title><link rel="icon" href="/Ruach%20favicon.png"><link rel="stylesheet" href="/ruacheon-cms/dashboard.css"><script src="/ruacheon-cms/theme.js"></script><script src="/ruacheon-cms/config.js"></script><script src="/ruacheon-cms/client.js"></script><script defer src="/ruacheon-cms/dashboard.js?v=6"></script><link rel="stylesheet" href="/ruacheon-cms/content-admin.css"><script defer src="/ruacheon-cms/account.js?v=6"></script><link rel="stylesheet" href="/ruacheon-cms/invoices.css?v=6"><link rel="stylesheet" href="/ruacheon-cms/payments.css"><script defer src="/ruacheon-cms/payment-shared.js?v=7"></script><script defer src="/ruacheon-cms/payments-admin.js?v=7"></script><script defer src="/ruacheon-cms/invoice-export.js?v=7"></script><script defer src="/ruacheon-cms/invoices.js?v=7"></script><script defer src="/ruacheon-cms/content-admin.js"></script></head>
+<body class="admin-app">
+<header class="top">
+  <button type="button" id="menu-toggle" class="icon-button menu-toggle" aria-controls="cms-navigation" aria-expanded="false" aria-label="Open navigation" hidden><span class="hamburger" aria-hidden="true"></span></button>
+  <a class="brand" href="/MisterHODLake"><img src="/Ruach%20favicon.png" alt=""><span>RUACHEON<small>TIMELESS TECH</small></span></a>
+  <span class="top-context">Website administration</span>
+  <div class="top-actions"><a href="/" target="_blank" rel="noopener" class="navlink" aria-label="View live website">View site <span aria-hidden="true">↗</span></a><div id="theme-slot"></div><button id="logout" class="logout" hidden>Sign out</button></div>
+</header>
+<main>
+<section id="login-panel" class="login panel">
+  <div class="login-mark"><img src="/Ruach%20favicon.png" alt=""></div>
+  <h1>Welcome back</h1><p>Sign in to manage your Ruacheon website.</p>
+  <form id="login-form"><label>Email or username<input id="email" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Email or username" required></label><label>Password<input id="password" type="password" autocomplete="current-password" placeholder="Enter password" required></label><button class="primary" type="submit">Sign in</button></form>
+</section>
+<div id="notice" role="status" aria-live="polite"></div>
+<section id="workspace" hidden>
+  <button type="button" id="menu-backdrop" class="menu-backdrop" aria-label="Close navigation" hidden></button>
+  <nav id="cms-navigation" class="cms-nav" aria-label="Management">
+    <div class="nav-head"><span>WORKSPACE</span><button type="button" id="menu-close" class="icon-button" aria-label="Close menu">×</button></div>
+    <button id="tab-overview" type="button" aria-current="page"><span class="nav-icon" aria-hidden="true">▦</span> Overview</button>
+    <button id="tab-portfolio" type="button"><span class="nav-icon" aria-hidden="true">▤</span> Portfolio</button>
+    <button id="tab-pages" type="button"><span class="nav-icon" aria-hidden="true">▣</span> Website editor</button>
+    <button id="tab-blog" type="button"><span class="nav-icon" aria-hidden="true">✎</span> Blog manager</button>
+    <button id="tab-invoices" type="button"><span class="nav-icon" aria-hidden="true">▧</span> Invoices</button>
+    <button id="tab-payments" type="button"><span class="nav-icon" aria-hidden="true">◈</span> Payments</button>
+    <button id="tab-account" type="button"><span class="nav-icon" aria-hidden="true">⚙</span> Account settings</button>
+    <div class="sidebar-bottom"><a href="/" target="_blank" rel="noopener">View live website <span aria-hidden="true">↗</span></a></div>
+  </nav>
+  <div class="workspace-content">
+    <section id="overview-workspace" aria-labelledby="overview-heading">
+      <div class="heading"><div><div class="eyebrow">RUACHEON / OVERVIEW</div><h1 id="overview-heading">Dashboard</h1><p>Manage your website and keep your portfolio up to date.</p></div><button type="button" class="primary" id="overview-new">+ Add project</button></div>
+      <div class="stats overview-stats" id="overview-stats"></div>
+      <div class="section-head"><h2>Manage website</h2></div>
+      <div class="module-grid">
+        <button type="button" data-module="portfolio" class="module-card"><span class="module-icon" aria-hidden="true">▤</span><strong>Portfolio</strong><span>Organize projects, upload media and manage categories.</span><b>Manage projects →</b></button>
+        <button type="button" data-module="pages" class="module-card"><span class="module-icon" aria-hidden="true">▣</span><strong>Website editor</strong><span>Edit the content, links, media and sections on your pages.</span><b>Edit website →</b></button>
+        <button type="button" data-module="blog" class="module-card"><span class="module-icon" aria-hidden="true">✎</span><strong>Blog manager</strong><span>Manage article drafts, cover images and the daily rotation.</span><b>Manage articles →</b></button>
+        <button type="button" data-module="invoices" class="module-card"><span class="module-icon" aria-hidden="true">▧</span><strong>Invoices</strong><span>Create professional branded invoices and manage billing history.</span><b>Manage invoices →</b></button>
+        <button type="button" data-module="payments" class="module-card"><span class="module-icon" aria-hidden="true">◈</span><strong>Payments</strong><span>Manage payment gateways, checkout links and invoice options.</span><b>Manage payments →</b></button>
+        <button type="button" data-module="account" class="module-card"><span class="module-icon" aria-hidden="true">⚙</span><strong>Account settings</strong><span>Manage your username, email and password.</span><b>Manage account →</b></button>
+      </div>
+      <div class="section-head"><h2>Portfolio by category</h2><button type="button" data-module="portfolio">View all →</button></div>
+      <div class="stats" id="overview-categories"></div>
+    </section>
+    <section id="portfolio-workspace" hidden>
+      <div class="heading"><div><div class="eyebrow">RUACHEON / PORTFOLIO</div><h1>Portfolio</h1><p>Manage your projects, categories and visibility.</p></div><button id="new" class="primary" type="button">+ Add project</button></div>
+      <div class="stats" id="stats"></div>
+      <div class="panel project-panel">
+        <div class="toolbar project-filters">
+          <label>Search<input id="search" type="search" placeholder="Search projects…"></label>
+          <label>Category<select id="category-filter"><option value="">All categories</option><option value="web">Web design</option><option value="graphics">Graphics & logos</option><option value="email">Email marketing</option><option value="video">Video editing</option></select></label>
+          <label>Group<select id="group-filter"><option value="">All groups</option></select></label>
+          <label>Visibility<select id="visibility-filter"><option value="">All statuses</option><option value="published">Published</option><option value="hidden">Hidden</option></select></label>
+          <button id="reload" type="button">Refresh</button>
+        </div>
+        <div class="results-head"><h2>Projects</h2><p id="project-count" aria-live="polite"></p></div>
+        <div id="projects" class="project-grid"></div><p id="empty" class="empty-state" hidden>No projects match your filters.</p>
+        <div id="pagination" class="pagination" hidden><button id="prev-page" type="button">← Previous</button><span id="page-number"></span><button id="next-page" type="button">Next →</button></div>
+      </div>
+    </section>
+    <div id="content-workspace" hidden></div>
+    <section id="invoices-workspace" hidden aria-labelledby="invoice-title"></section>
+    <section id="payments-workspace" hidden aria-labelledby="payments-title"></section>
+    <section id="account-workspace" hidden aria-labelledby="account-heading">
+      <div class="heading"><div><div class="eyebrow">RUACHEON / ACCOUNT</div><h1 id="account-heading">Account settings</h1><p>Manage your personal admin profile and sign-in details.</p></div></div>
+      <div class="panel account-summary">
+        <span class="account-avatar" id="account-avatar" aria-hidden="true">R</span>
+        <div><h2 id="account-name">Administrator</h2><p id="account-current-email"></p><p id="account-pending-email" hidden></p></div>
+        <span class="status-pill account-role">Administrator</span>
+      </div>
+      <p id="account-status" class="account-status" role="status" aria-live="polite"></p>
+      <button id="account-retry" type="button" hidden>Reload account</button>
+      <div class="account-grid" id="account-forms" hidden>
+        <form id="username-form" class="panel account-card">
+          <div><h2>Username</h2><p>Your dashboard name and sign-in username. You can also use your email address.</p></div>
+          <label>Username<input id="account-username" autocomplete="nickname" maxlength="40" minlength="2" required placeholder="Your username"></label>
+          <button type="submit" class="primary">Save username</button><p class="account-status" id="username-status" role="status" aria-live="polite"></p>
+        </form>
+        <form id="email-form" class="panel account-card">
+          <div><h2>Change email</h2><p>Update the email you use to sign in. Confirm the change using the links sent by Supabase.</p></div>
+          <label>New email address<input id="account-new-email" type="email" autocomplete="email" required placeholder="you@example.com"></label>
+          <label>Current password<input id="email-current-password" type="password" autocomplete="current-password" required></label>
+          <button type="submit" class="primary">Request email change</button><p class="account-status" id="email-status" role="status" aria-live="polite"></p>
+        </form>
+        <form id="password-form" class="panel account-card">
+          <div><h2>Change password</h2><p>Choose a strong new password. You will be signed out after updating it.</p></div>
+          <label>Current password<input id="account-old-password" type="password" autocomplete="current-password" required></label>
+          <label>New password<input id="account-new-password" type="password" autocomplete="new-password" minlength="12" required></label>
+          <label>Confirm new password<input id="account-confirm-password" type="password" autocomplete="new-password" minlength="12" required></label>
+          <small>Use at least 12 characters and a unique password.</small>
+          <label class="check"><input id="account-show-passwords" type="checkbox"> Show passwords</label>
+          <button type="submit" class="primary">Update password</button><p class="account-status" id="password-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </div>
+</section>
+</main>
+<dialog id="editor"><form id="project-form" class="panel"><div class="heading"><h2 id="editor-heading">Add project</h2><button type="button" id="close-editor" aria-label="Close">×</button></div>
+<div id="form-message" role="status"></div>
+<div class="fields">
+<label>Project title<input name="title" required maxlength="160"></label>
+<label>Category<select name="category" required><option value="web">Web design</option><option value="graphics">Graphics & logos</option><option value="email">Email marketing</option><option value="video">Video editing</option></select></label>
+<label>Group<input name="group_name" list="groups" placeholder="e.g. E-commerce, Branding"><datalist id="groups"></datalist></label>
+<label>Display order<input name="sort_order" type="number" step="1" min="0" required value="1"></label>
+<label class="wide">Description<textarea name="description" rows="3"></textarea></label>
+<label class="wide">Image or direct video URL<input name="media_url" required placeholder="Existing asset path or https://…"><small>Upload or paste a direct media link.</small><input id="media-upload" type="file" accept="image/jpeg,image/png,image/webp,image/gif,video/mp4"></label>
+<label class="wide">Full-size image URL (optional)<input name="preview_url" placeholder="Defaults to main media"></label>
+<label class="wide">Video thumbnail URL (optional)<input name="poster_url"><input id="poster-upload" type="file" accept="image/jpeg,image/png,image/webp,image/gif"></label>
+<label>Image alt text<input name="alt_text"></label><label>Live website URL (optional)<input name="live_url" placeholder="https://…"></label>
+<label class="check"><input name="published" type="checkbox" checked> Visible on website</label>
+</div><div class="actions"><button type="button" id="cancel-editor">Cancel</button><button class="primary" type="submit" id="save">Save project</button></div>
+</form></dialog>
+</body></html>

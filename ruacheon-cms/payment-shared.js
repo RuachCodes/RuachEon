@@ -1,11 +1,10 @@
 (() => {
  'use strict';
  const currencies=['NGN','USD','GBP','EUR','CAD','AUD','GHS','ZAR','KES','AED'];
- function safeUrl(value){
-   const s=String(value??'').trim();
-   // Paystack's public, reusable payment-page URL only; no secrets, queries or arbitrary websites.
-   return /^https:\/\/paystack\.(?:com|shop)\/pay\/[A-Za-z0-9_-]+\/?$/.test(s)&&s.length<=500?s:'';
- }
+ const providers={paystack:'Paystack',flutterwave:'Flutterwave'};
+ const patterns={paystack:/^https:\/\/paystack\.(?:com|shop)\/pay\/[A-Za-z0-9_-]+\/?$/,flutterwave:/^https:\/\/(?:www\.)?flutterwave\.com\/pay\/[A-Za-z0-9_-]+\/?$/};
+ function safeUrl(value,provider){const s=String(value??'').trim();return s.length<=500&&Object.hasOwn(patterns,provider)&&patterns[provider].test(s)?s:'';}
+ function checkoutUrl(id){return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(id))?window.location.origin+'/api/payment?id='+encodeURIComponent(id):'';}
  function minor(value){
    const s=String(value??'').trim();
    if(!/^\d+(?:\.\d{1,2})?$/.test(s))throw Error('Enter a positive amount with at most two decimal places.');
@@ -15,7 +14,7 @@
    return n;
  }
  function money(n,c){return new Intl.NumberFormat('en-GB',{style:'currency',currency:currencies.includes(c)?c:'NGN',currencyDisplay:'code',minimumFractionDigits:2,maximumFractionDigits:2}).format(Number(n)/100);}
- function validRow(r){return r&&r.provider==='paystack'&&safeUrl(r.url)&&currencies.includes(r.currency)&&(r.mode==='custom'&&r.amount_minor===null||r.mode==='fixed'&&Number.isSafeInteger(Number(r.amount_minor))&&Number(r.amount_minor)>0&&Number(r.amount_minor)<=100000000000);}
+ function validRow(r){return r&&checkoutUrl(r.id)&&safeUrl(r.url,r.provider)&&currencies.includes(r.currency)&&(r.mode==='custom'&&r.amount_minor===null||r.mode==='fixed'&&Number.isSafeInteger(Number(r.amount_minor))&&Number(r.amount_minor)>0&&Number(r.amount_minor)<=100000000000);}
  function matches(r,currency,balance){return Boolean(validRow(r)&&r.enabled&&r.currency===currency&&Number.isSafeInteger(balance)&&balance>0&&(r.mode==='custom'||Number(r.amount_minor)===balance));}
- window.RuachPay={currencies,safeUrl,minor,money,validRow,matches};
+ window.RuachPay={currencies,providers,safeUrl,checkoutUrl,minor,money,validRow,matches};
 })();

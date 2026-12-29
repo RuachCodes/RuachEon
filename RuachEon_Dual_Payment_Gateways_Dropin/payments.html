@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en" data-ruach-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Pay Ruacheon securely for your project online.">
+<meta name="theme-color" content="#161311">
+<title>Payment Centre | Ruacheon</title>
+<link rel="icon" href="/Ruach%20favicon.png">
+<link rel="stylesheet" href="/ruacheon-cms/dashboard.css">
+<link rel="stylesheet" href="/ruacheon-cms/payments-experience.css?v=3">
+<script src="/ruacheon-cms/theme.js"></script>
+<script defer src="/ruacheon-cms/payments-public.js?v=7"></script>
+</head>
+<body class="pay-public pay-experience">
+<header class="payment-header">
+ <div class="payment-header-inner">
+  <a href="/" class="payment-brand" aria-label="Ruacheon home"><img src="/Ruach%20favicon.png" alt="" width="52" height="40"><span>RUACHEON<small>TIMELESS TECH</small></span></a>
+  <nav aria-label="Site navigation"><a href="/" class="payment-home">Home</a><a href="/contact.html" class="payment-header-help">Contact <span aria-hidden="true">↗</span></a><div id="pay-theme-slot"></div></nav>
+ </div>
+</header>
+<main class="payment-main">
+ <section class="payment-hero" aria-labelledby="payment-heading">
+  <div class="payment-hero-content">
+   <span class="payment-kicker"><span class="payment-mini-card" aria-hidden="true"></span> Client payments</span>
+   <h1 id="payment-heading">Make a payment<span>.</span></h1>
+   <p>Complete your project payment in a few simple steps. Choose your payment option and continue to secure checkout.</p>
+  </div>
+  <div class="payment-hero-safe">
+   <span class="payment-lock" aria-hidden="true"></span>
+   <div><strong>Secure hosted checkout</strong><small>Your payment details are entered directly on the checkout page, not on Ruacheon.</small></div>
+  </div>
+ </section>
+ <div class="payment-workspace">
+  <section class="payment-options" aria-labelledby="pay-options-title">
+   <div class="payment-section-heading"><div><h2 id="pay-options-title">Choose your payment option</h2><p>Select the agreed amount type for your project.</p></div></div>
+   <div class="payment-filters" role="group" aria-label="Filter payment options">
+    <button type="button" data-pay-filter="all" aria-pressed="true">All <span data-pay-count="all" hidden></span></button>
+    <button type="button" data-pay-filter="fixed" aria-pressed="false">Fixed amount <span data-pay-count="fixed" hidden></span></button>
+    <button type="button" data-pay-filter="custom" aria-pressed="false">Custom amount <span data-pay-count="custom" hidden></span></button>
+   </div>
+   <div id="pay-public-status" class="payment-status" role="status" aria-live="polite"><span class="payment-spinner" aria-hidden="true"></span> Loading payment options…</div>
+   <div id="pay-public-links" class="payment-grid" aria-label="Available payment options"></div>
+   <div class="payment-checkout-note"><span class="payment-lock small" aria-hidden="true"></span><span>Confirm the business name, amount and currency at checkout before paying.</span></div>
+  </section>
+  <aside class="payment-sidebar" aria-label="Payment guidance">
+   <section class="payment-side-card">
+    <h2>How it works</h2>
+    <ol class="payment-steps">
+     <li><span aria-hidden="true">1</span><div><strong>Choose an option</strong><p>Select a fixed or custom payment.</p></div></li>
+     <li><span aria-hidden="true">2</span><div><strong>Complete checkout</strong><p>Pay using an available method at checkout.</p></div></li>
+     <li><span aria-hidden="true">3</span><div><strong>Keep your receipt</strong><p>We confirm your payment after verifying the transaction.</p></div></li>
+    </ol>
+   </section>
+   <section class="payment-side-card payment-help-card">
+    <div class="payment-help-heading"><span class="payment-doc-icon" aria-hidden="true"></span><h2>Already have an invoice?</h2></div>
+    <p>Use the link on your invoice, or contact us to confirm the correct payment details.</p>
+    <a href="/contact.html" class="payment-secondary-button">Get payment assistance <span aria-hidden="true">↗</span></a>
+   </section>
+  </aside>
+ </div>
+</main>
+<footer class="payment-footer"><div><span>RUACHEON · TIMELESS TECH</span><a href="/contact.html">Contact us</a></div></footer>
+</body>
+</html>
