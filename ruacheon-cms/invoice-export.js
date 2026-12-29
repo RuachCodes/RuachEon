@@ -30,7 +30,7 @@
 
   y+=17;ensure(210);
   for(const [label,value,highlight] of [['Subtotal',t.subtotal],['Discount',t.discount],['Tax ('+v.tax+'%)',t.tax],['Total',t.total],['Amount paid',t.paid],['Balance due',t.balance,true]]){if(highlight)rect(390,y, W-M-390,34,'#fbece4');else rect(390,y+32,W-M-390,1,'#e8eaec');txt(label,400,y+8,13,highlight?'#a83b17':'#333',highlight?700:400);txt(money(value,v.currency),W-M-8,y+8,14,highlight?'#a83b17':'#222',700,'right');y+=33;}
-  if(v.paymentLink&&window.RuachPay.matches(v.paymentLink,v.currency,t.balance))section('PAY ONLINE','Pay '+money(t.balance,v.currency)+' using '+window.RuachPay.checkoutUrl(v.paymentLink.id));
+  if(v.autoGateway&&t.balance>0&&v.stage!=='cancelled')section('PAY ONLINE','See your live balance and pay securely using '+window.RuachPay.invoiceUrl(record.id));else if(v.paymentLink&&window.RuachPay.matches(v.paymentLink,v.currency,t.balance))section('PAY ONLINE','Pay '+money(t.balance,v.currency)+' using '+window.RuachPay.checkoutUrl(v.paymentLink.id));
   section('PAYMENT INSTRUCTIONS',v.payment);section('NOTES / TERMS',v.notes);y+=15;paragraph('Thank you for choosing '+v.business+'.',{weight:700,color:'#a83b17'});
   out.forEach((c,i)=>{ctx=c.getContext('2d');line(H-58);txt('RUACHEON  •  TIMELESS TECH',M,H-44,10,'#666',700);txt('Page '+(i+1)+' of '+out.length,W-M,H-44,10,'#666',400,'right');});return out;
  }

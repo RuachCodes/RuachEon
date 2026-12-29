@@ -1,0 +1,14 @@
+(() => {
+'use strict';
+const q=new URLSearchParams(location.search),id=q.get('id'),reference=q.get('reference')||q.get('trxref')||q.get('tx_ref');
+const el=id=>document.getElementById(id),status=el('inv-status'),form=el('inv-form'),amount=el('inv-amount'),button=el('inv-pay'),refresh=el('inv-refresh');
+const endpoint='/api/invoice-checkout?id='+encodeURIComponent(id||'');let busy=false,summary,verifiedNotice='';
+const money=(n,c)=>new Intl.NumberFormat('en-GB',{style:'currency',currency:c,currencyDisplay:'code',minimumFractionDigits:2,maximumFractionDigits:2}).format(n/100);
+async function api(action,body){const response=await fetch(endpoint+(action?'&action='+action:''),{cache:'no-store',...(body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{})});if(!response.ok)throw Error('Unavailable');return response.json();}
+async function load(verify=true){if(busy)return;busy=true;refresh.disabled=true;button.disabled=true;status.textContent='Checking invoice…';try{
+ if(verify&&reference){try{const v=await api('verify',{reference});verifiedNotice=v.status==='verified'?'Payment verified.':v.status==='review'?'Payment received; please contact us for review.':'Payment confirmation is pending. Refresh again shortly.';}catch{verifiedNotice='Payment verification is not yet available. Please refresh or contact us.';}}
+ summary=await api();el('invoice-number').textContent=summary.invoice;el('inv-total').textContent=money(summary.total,summary.currency);el('inv-paid').textContent=money(summary.paid,summary.currency);el('inv-balance').textContent=money(summary.balance,summary.currency);el('inv-currency').textContent=summary.currency;el('inv-details').hidden=false;form.hidden=!summary.enabled||summary.balance<=0;amount.max=(summary.balance/100).toFixed(2);amount.value=amount.max;status.textContent=[verifiedNotice,summary.balance===0?'Invoice fully paid.':!summary.enabled?'Online payment is currently unavailable.':summary.paid>0?'Partially paid.':'Awaiting payment.'].filter(Boolean).join(' ');
+ }catch{form.hidden=true;el('inv-details').hidden=false;status.textContent='Invoice unavailable. Please contact Ruacheon or refresh.';}finally{busy=false;refresh.disabled=false;button.disabled=false;}}
+form.onsubmit=async e=>{e.preventDefault();if(busy||!summary||!form.reportValidity())return;busy=true;button.disabled=true;refresh.disabled=true;status.textContent='Preparing secure checkout…';try{const result=await api('start',{amount:amount.value});const url=new URL(result.url);if(url.protocol!=='https:')throw Error('Invalid checkout');location.assign(url.href);}catch{status.textContent='Checkout could not be started. Refresh your invoice and try again.';busy=false;button.disabled=false;refresh.disabled=false;}};
+refresh.onclick=()=>load();load();
+})();
