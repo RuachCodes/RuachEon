@@ -7,3 +7,17 @@
 .vr-admin-list{display:grid;gap:14px;margin:15px 0}.vr-admin-card{padding:18px;display:grid;gap:10px}.vr-admin-top,.vr-admin-actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px}.vr-admin-top{justify-content:space-between}.vr-admin-status{border:1px solid var(--border);padding:4px 9px;border-radius:999px;text-transform:capitalize;color:var(--muted);font-size:12px}.vr-admin-comment{white-space:pre-wrap;color:var(--fg);overflow-wrap:anywhere}.vr-warning{color:var(--danger);font-weight:650}.vr-admin-actions{margin-top:6px}
 
 #review-invitation form{padding:20px;border:1px solid #5c4331;border-radius:16px;background:#1a1817;margin-top:15px}#review-invitation form input,#review-invitation form select,#review-invitation form textarea{max-width:100%}
+
+/* Original illustrated profile icons. They are decorative, not customer photographs. */
+img.vr-avatar{display:block;width:48px;height:48px;object-fit:cover;border:2px solid #e9a85d;border-radius:50%;background:#e8c4a3;flex-shrink:0}
+.vr-avatar-picker{margin:18px 0 0;border:0;padding:0;min-width:0}
+.vr-avatar-picker legend{font-size:14px;font-weight:700;padding:0}
+.vr-avatar-picker p{font-size:12px;line-height:1.5;color:#c3b8b0;margin:5px 0 10px}
+.vr-avatar-options{display:grid;grid-template-columns:repeat(auto-fill,minmax(55px,1fr));gap:8px}
+:is(#review-dialog,#review-invitation) .vr-avatar-choice{display:flex;align-items:center;justify-content:center;min-width:0;height:62px;padding:5px;border:1px solid #594c43;background:#25201d;border-radius:12px;color:#f6e4ce;box-shadow:none;cursor:pointer}
+.vr-avatar-choice img.vr-avatar{width:43px;height:43px;border:0}
+:is(#review-dialog,#review-invitation) .vr-avatar-choice[aria-pressed=true]{border:2px solid #ff9952;background:#513323;box-shadow:0 0 0 1px #ff9952}
+.vr-avatar-choice:focus-visible{outline:2px solid #ffb66d;outline-offset:3px}
+.vr-avatar-auto{font-size:12px;font-weight:800}
+
+.vr-admin-identity{display:flex;align-items:center;gap:10px;min-width:0}.vr-admin-identity h2{overflow-wrap:anywhere}

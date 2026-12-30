@@ -13,7 +13,7 @@ test('invitation token requests are POST-only, validate claims, preserve privacy
   assert.equal((await call('POST','invite-info',{token:'bad'})).code,404);assert.equal(count,0);
   let res=await call('POST','invite-info',{token});assert.deepEqual(res.body,{submitted:false,service:'Website'});assert.equal(rpc,'ruach_review_invite_info');assert.deepEqual(args,{p_token:token});
   assert.equal((await call('POST','invite-submit',{...body,consent:false})).code,400);
-  res=await call('POST','invite-submit',{...body,source:'admin',status:'approved',invoice_id:'other',payment_evidence:'verified'});assert.equal(res.code,201);assert.equal(rpc,'ruach_review_invite_submit');assert.deepEqual(args,{p_token:token,p_kind:'person',p_name:'John',p_rating:4.5,p_comment:'Great website.'});
+  res=await call('POST','invite-submit',{...body,avatar:5,source:'admin',status:'approved',invoice_id:'other',payment_evidence:'verified'});assert.equal(res.code,201);assert.equal(rpc,'ruach_review_invite_submit_v2');assert.deepEqual(args,{p_token:token,p_kind:'person',p_name:'John',p_rating:4.5,p_comment:'Great website.',p_avatar:5});
   result='duplicate';assert.equal((await call('POST','invite-submit',body)).code,409);
   result='ineligible';assert.equal((await call('POST','invite-submit',body)).code,404);
  }finally{global.fetch=old;}

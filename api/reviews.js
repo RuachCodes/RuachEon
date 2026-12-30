@@ -10,10 +10,11 @@ async function rpc(name,body){
 }
 function validate(b){
  if(!b||typeof b!=='object'||!['person','company'].includes(b.kind)||typeof b.name!=='string'||typeof b.comment!=='string'||typeof b.rating!=='number'||!Number.isFinite(b.rating)||b.rating<1||b.rating>5||!Number.isInteger(b.rating*2))return null;
+ if(b.avatar!=null&&(!Number.isInteger(b.avatar)||b.avatar<1||b.avatar>12))return null;
  let name=b.name.trim();if(b.kind==='person')name=name.split(/\s+/u)[0];
  const comment=b.comment.trim();
  if(!name||name.length>80||comment.length<3||comment.length>600||/[\x00-\x1f\x7f]/.test(name)|| (b.kind==='person'&&!/^\p{L}[\p{L}\p{M}'’-]*$/u.test(name)))return null;
- return {p_kind:b.kind,p_name:name,p_rating:b.rating,p_comment:comment};
+ return {p_kind:b.kind,p_name:name,p_rating:b.rating,p_comment:comment,p_avatar:b.avatar??null};
 }
 module.exports=async(req,res)=>{
  res.setHeader('Cache-Control','no-store');res.setHeader('Referrer-Policy','no-referrer');res.setHeader('X-Content-Type-Options','nosniff');
@@ -22,8 +23,8 @@ module.exports=async(req,res)=>{
   const action=req.query?.action;
   if(req.method==='GET'&&action===undefined){
    const limit=req.query?.limit==='3'?3:100;
-   const rows=await rpc('ruach_public_reviews_v2',{p_limit:limit});
-   return res.status(200).json(rows.map(({display_name,service,rating,comment,payment_evidence,submission_source})=>({display_name,service,rating,comment,payment_evidence,submission_source})));
+   const rows=await rpc('ruach_public_reviews_v3',{p_limit:limit});
+   return res.status(200).json(rows.map(({display_name,service,rating,comment,payment_evidence,submission_source,avatar_id})=>({display_name,service,rating,comment,payment_evidence,submission_source,avatar_id})));
   }
   if(['invite-info','invite-submit'].includes(action)){
    if(req.method!=='POST')return fail(405,'Method not allowed.');
@@ -35,7 +36,7 @@ module.exports=async(req,res)=>{
     return data?res.status(200).json({submitted:data.submitted===true,service:data.service}):fail(404,'Review invitation unavailable.');
    }
    const fields=validate(body);if(!fields||body.consent!==true)return fail(400,'Enter a name, rating, short review and confirm the publication notice.');
-   const result=await rpc('ruach_review_invite_submit',{p_token:body.token,...fields});
+   const result=await rpc('ruach_review_invite_submit_v2',{p_token:body.token,...fields});
    if(result.result==='ineligible')return fail(404,'Review invitation unavailable.');
    if(result.result==='duplicate')return fail(409,'A review has already been submitted for this invoice.');
    if(result.result!=='submitted')return fail(400,'Check your review details.');
@@ -54,7 +55,7 @@ module.exports=async(req,res)=>{
   if(typeof body==='string'||Buffer.isBuffer(body)){if(Buffer.byteLength(body)>4096)return fail(413,'Review too long.');try{body=JSON.parse(body);}catch{return fail(400,'Invalid review.');}}
   if(!body||JSON.stringify(body).length>4096)return fail(400,'Invalid review.');
   const fields=validate(body);if(!fields||body.consent!==true)return fail(400,'Enter a name, rating, short review and confirm the publication notice.');
-  const result=await rpc('ruach_review_submit',{...args,...fields});
+  const result=await rpc('ruach_review_submit_v2',{...args,...fields});
   if(result.result==='ineligible')return fail(404,'Only verified live invoice payments are eligible.');
   if(result.result==='duplicate')return fail(409,'A review has already been submitted for this invoice.');
   if(result.result!=='submitted')return fail(400,'Check your review details.');

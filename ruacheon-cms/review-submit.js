@@ -4,6 +4,7 @@
  if(!dialog||!button||!form)return;
  const q=new URLSearchParams(location.search);
  const endpoint='/api/reviews?id='+encodeURIComponent(q.get('id')||'')+'&reference='+encodeURIComponent(q.get('receipt_ref')||'');
+ const avatar=window.RuachReviewAvatars.mount(el("review-avatar-picker"));
  let busy=false;
  const note=msg=>{el('review-message').textContent=msg;};
  function submitted(){button.textContent='Review submitted';button.disabled=true;form.hidden=true;note('Thank you! Your feedback has been received for moderation.');}
@@ -29,7 +30,7 @@
  el('review-rating').onchange=()=>{const value=Number(el('review-rating').value);el('review-rating-fill').style.width=(value/5*100)+'%';};
  form.onsubmit=async e=>{
   e.preventDefault();if(busy)return;busy=true;el('review-send').disabled=true;note('Submitting…');
-  try{await request('submit',{kind:el('review-kind').value,name:el('review-name').value,rating:Number(el('review-rating').value),comment:el('review-comment').value,consent:el('review-consent').checked});submitted();}
+  try{await request('submit',{kind:el('review-kind').value,name:el('review-name').value,rating:Number(el('review-rating').value),comment:el('review-comment').value,avatar:avatar(),consent:el('review-consent').checked});submitted();}
   catch(e){if(e.status===409)submitted();else note(e.message);}
   finally{busy=false;el('review-send').disabled=false;}
  };
