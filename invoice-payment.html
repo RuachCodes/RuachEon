@@ -1,12 +1,29 @@
 <!doctype html><html lang="en" data-ruach-theme="dark"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
-<title>Invoice payment | Ruacheon</title><link rel="icon" href="/Ruach%20favicon.png"><link rel="stylesheet" href="/ruacheon-cms/dashboard.css"><link rel="stylesheet" href="/ruacheon-cms/payments-experience.css?v=3"><script src="/ruacheon-cms/theme.js"></script>
-<script defer src="/ruacheon-cms/invoice-payment.js?v=9"></script>
+<title>Invoice payment | Ruacheon</title><link rel="icon" href="/Ruach%20favicon.png"><link rel="stylesheet" href="/ruacheon-cms/dashboard.css"><link rel="stylesheet" href="/ruacheon-cms/payments-experience.css?v=3"><link rel="stylesheet" href="/ruacheon-cms/invoice-online.css?v=1"><script src="/ruacheon-cms/theme.js"></script>
+<script defer src="/ruacheon-cms/invoice-payment.js?v=10"></script>
 </head><body class="pay-public pay-experience">
 <header class="payment-header"><div class="payment-header-inner"><a href="/" class="payment-brand"><img src="/Ruach%20favicon.png" alt="" width="52" height="40"><span>RUACHEON<small>TIMELESS TECH</small></span></a><nav><a href="/contact.html" class="payment-header-help">Contact</a></nav></div></header>
-<main class="payment-main"><section class="payment-hero"><div class="payment-hero-content"><h1>Invoice payment<span>.</span></h1><p>View your current balance and pay securely online.</p></div></section>
-<section class="payment-side-card" style="max-width:640px;margin:24px auto"><h2 id="invoice-number">Invoice</h2><p id="inv-status" role="status" aria-live="polite">Loading invoice…</p>
-<div id="inv-details" hidden><div class="payment-amount-box"><div class="payment-amount-label"><span>Total invoice</span><strong id="inv-total"></strong></div><div class="payment-amount-label"><span>Amount received</span><strong id="inv-paid"></strong></div><div class="payment-amount-label"><span>Outstanding balance</span><strong id="inv-balance" class="payment-card-amount"></strong></div></div>
-<form id="inv-form" hidden><label for="inv-amount">Amount to pay (<span id="inv-currency"></span>)</label><input id="inv-amount" type="number" min="0.01" step="0.01" required style="width:100%;padding:12px;margin:12px 0;font:inherit;border:1px solid #888;border-radius:8px;background:transparent;color:inherit"><button class="payment-action" type="submit" id="inv-pay">Continue to secure payment</button><p>Enter the full outstanding amount or a partial payment.</p></form>
-<button class="payment-secondary-button" type="button" id="inv-refresh">Refresh payment status</button><p>Keep your receipt. Allow a short time for verification after completing checkout.</p></div>
-</section></main><footer class="payment-footer"><div><span>RUACHEON · TIMELESS TECH</span><a href="/contact.html">Contact us</a></div></footer></body></html>
+<main class="payment-main online-invoice-main">
+<section class="payment-hero"><div class="payment-hero-content"><h1>Your invoice<span>.</span></h1><p>Review your full invoice and pay your current balance securely.</p></div><div class="payment-hero-safe"><span class="payment-lock" aria-hidden="true"></span><div><strong>Secure online payment</strong><small>Your payment is verified before the balance updates.</small></div></div></section>
+<div class="online-status-bar"><p id="inv-status" role="status" aria-live="polite">Loading invoice…</p><button class="payment-secondary-button" type="button" id="inv-refresh">Refresh invoice</button></div>
+<div id="inv-details" class="online-invoice-grid" hidden>
+<article class="online-invoice-document" aria-label="Full invoice">
+<header class="online-invoice-header"><div class="online-invoice-brand"><img src="/Ruach%20favicon.png" alt="Ruacheon logo"><div><strong id="inv-business"></strong><small>TIMELESS TECH</small></div></div><div class="online-invoice-ref"><h2>INVOICE</h2><p id="invoice-number"></p><span class="online-invoice-badge" id="inv-badge"></span></div></header>
+<div class="online-invoice-parties"><section><h3>From</h3><div id="inv-from"></div></section><section><h3>Bill to</h3><div id="inv-to"></div></section></div>
+<div class="online-invoice-meta"><div><span>Issue date</span><strong id="inv-issued"></strong></div><div><span>Due date</span><strong id="inv-due"></strong></div><div><span>Currency</span><strong id="inv-doc-currency"></strong></div></div>
+<h3 id="inv-project" class="online-project" hidden></h3>
+<div class="online-table-wrap"><table class="online-invoice-table"><thead><tr><th scope="col">Description</th><th scope="col">Qty</th><th scope="col">Unit price</th><th scope="col">Amount</th></tr></thead><tbody id="inv-items"></tbody></table></div>
+<dl class="online-invoice-totals"><div><dt>Subtotal</dt><dd id="inv-subtotal"></dd></div><div><dt>Discount</dt><dd id="inv-discount"></dd></div><div><dt id="inv-tax-label">Tax</dt><dd id="inv-tax"></dd></div><div class="online-total"><dt>Invoice total</dt><dd id="inv-doc-total"></dd></div><div><dt>Amount already paid</dt><dd id="inv-doc-paid"></dd></div><div class="online-due"><dt>Balance due</dt><dd id="inv-doc-balance"></dd></div></dl>
+<section id="inv-instructions-section" class="online-invoice-notes" hidden><h3>Payment instructions</h3><p id="inv-instructions"></p></section>
+<section id="inv-notes-section" class="online-invoice-notes" hidden><h3>Notes / terms</h3><p id="inv-notes"></p></section>
+<footer class="online-invoice-footer">Thank you for choosing Ruacheon.</footer>
+</article>
+<aside class="payment-side-card online-checkout" aria-label="Payment summary">
+<h2>Payment summary</h2><div class="payment-amount-box"><div class="payment-amount-label"><span>Total invoice</span><strong id="inv-total"></strong></div><div class="payment-amount-label"><span>Amount received</span><strong id="inv-paid"></strong></div><div class="online-balance-label"><span>Outstanding balance</span><strong id="inv-balance" class="payment-card-amount"></strong></div></div>
+<form id="inv-form" hidden><label for="inv-amount">Amount to pay (<span id="inv-currency"></span>)</label><input id="inv-amount" name="amount" type="number" min="0.01" step="0.01" inputmode="decimal" required><button class="payment-action" type="submit" id="inv-pay">Continue to secure payment</button><p>Enter the full outstanding amount or a partial payment.</p></form>
+<p id="inv-payment-message" hidden></p><p class="online-checkout-note">After a verified payment, you can download your branded payment receipt.</p>
+<a class="payment-secondary-button" href="/contact.html">Get payment assistance</a>
+</aside>
+</div>
+</main><footer class="payment-footer"><div><span>RUACHEON · TIMELESS TECH</span><a href="/contact.html">Contact us</a></div></footer></body></html>

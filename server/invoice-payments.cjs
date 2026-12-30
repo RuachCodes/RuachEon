@@ -25,7 +25,18 @@ function checkoutAllowed(provider,link){try{const u=new URL(link);return u.proto
 async function invoice(id){return (await db('ruach_invoices?select=id,invoice_number,content&id=eq.'+id+'&limit=1'))[0];}
 async function attempt(reference){return (await db('ruach_invoice_attempts?select=*&reference=eq.'+reference+'&limit=1'))[0];}
 async function summary(id){const row=await invoice(id);if(!row||!['issued','sent'].includes(row.content?.stage)||!providers.includes(row.content.autoGateway))return null;const a=await rpc('ruach_invoice_amounts',{v:row.content});const s=(await db('ruach_payment_settings?select=paystack_enabled,flutterwave_enabled&id=eq.1'))[0];let enabled=false;try{secret(row.content.autoGateway);origin();enabled=s?.[row.content.autoGateway+'_enabled']===true;}catch{}
- return {invoice:row.invoice_number,currency:row.content.currency,total:Number(a.total),paid:Number(a.paid),balance:Number(a.balance),enabled};}
+ // Explicit customer-facing projection; never return raw content, provider, ledger or metadata.
+ const v=row.content;
+ const text=value=>typeof value==='string'?value:'';
+ const cents=value=>{const str=String(value??'').trim()||'0';if(!/^\d+(?:\.\d{1,2})?$/.test(str))throw Error('Invalid invoice amount');const [whole,fraction='']=str.split('.');const n=Number(whole)*100+Number(fraction.padEnd(2,'0'));if(!Number.isSafeInteger(n)||n>100000000000)throw Error('Invalid invoice amount');return n;};
+ if(!currencies.includes(v.currency)||!Array.isArray(v.items)||v.items.length>50)throw Error('Invalid invoice details');
+ const items=v.items.map(i=>{const qty=Number(i.qty),rate=cents(i.rate),amount=qty*rate;if(!Number.isSafeInteger(qty)||qty<1||qty>1000||!Number.isSafeInteger(amount))throw Error('Invalid invoice item');return {description:text(i.description),qty,rate,amount};});
+ const subtotal=items.reduce((n,i)=>n+i.amount,0),discount=cents(v.discount),taxRate=cents(v.tax);
+ const base=subtotal-discount,total=Number(a.total),paid=Number(a.paid),balance=Number(a.balance),tax=total-base;
+ if(![subtotal,discount,taxRate,base,tax,total,paid,balance].every(Number.isSafeInteger)||base<0||taxRate>10000||tax<0||tax!==Number((BigInt(base)*BigInt(taxRate)+5000n)/10000n)||paid<0||balance<0||total-paid!==balance)throw Error('Invalid invoice amounts');
+ return {invoice:row.invoice_number,currency:v.currency,total,paid,balance,enabled,
+  details:{business:text(v.business),businessEmail:text(v.businessEmail),businessPhone:text(v.businessPhone),businessAddress:text(v.businessAddress),client:text(v.client),clientEmail:text(v.clientEmail),clientAddress:text(v.clientAddress),project:text(v.project),issued:text(v.issued),due:text(v.due),items,notes:text(v.notes),payment:text(v.payment)},
+  breakdown:{subtotal,discount,tax,taxRate:taxRate/100}};}
 async function start(id,amount){const reference='rch-'+crypto.randomBytes(16).toString('hex');const m=mode();const callback=origin()+'/payment-success.html?id='+id+'&receipt_ref='+reference;const row=await invoice(id);if(!row||!providers.includes(row.content?.autoGateway))throw Error('Checkout unavailable');secret(row.content.autoGateway);
  const a=await rpc('ruach_invoice_reserve',{p_invoice:id,p_reference:reference,p_amount:amount,p_mode:m});const provider=a.provider;let d;if(provider==='paystack')d=await gateway(provider,'/transaction/initialize',{email:a.email,amount:String(amount),currency:a.currency,reference,callback_url:callback});else d=await gateway(provider,'/payments',{tx_ref:reference,amount:(amount/100).toFixed(2),currency:a.currency,redirect_url:callback,customer:{email:a.email},customizations:{title:'Ruacheon invoice payment'}});
  const link=provider==='paystack'?d.authorization_url:d.link;if(!checkoutAllowed(provider,link)||(provider==='paystack'&&d.reference!==reference))throw Error('Invalid checkout response');return {url:link,reference};}

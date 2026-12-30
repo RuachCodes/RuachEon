@@ -1,0 +1,32 @@
+/* Customer invoice only. Uses the existing public payment theme tokens. */
+.online-status-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:22px 0 14px;padding:12px 16px;border:1px solid var(--pay-line);border-radius:13px;background:var(--pay-surface);font-size:13px}
+.online-status-bar .payment-secondary-button{margin:0;flex-shrink:0}
+.online-invoice-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(265px,325px);gap:20px;align-items:start}
+.online-invoice-document{min-width:0;padding:clamp(18px,3vw,34px);border:1px solid var(--pay-line);border-top:4px solid var(--pay-accent);border-radius:17px;background:var(--pay-surface);box-shadow:var(--pay-shadow);color:var(--pay-fg);overflow-wrap:anywhere}
+.online-invoice-header{display:flex;justify-content:space-between;gap:14px;align-items:center;border-bottom:1px solid var(--pay-line);padding-bottom:23px}
+.online-invoice-brand{display:flex;align-items:center;gap:12px;min-width:0}
+.online-invoice-brand img{width:64px;height:50px;object-fit:contain;flex-shrink:0}
+.online-invoice-brand strong{display:block;font-size:clamp(17px,2.4vw,23px);font-weight:800;line-height:1.2}
+.online-invoice-brand small{display:block;color:var(--pay-orange);font-size:10px;letter-spacing:.115em;font-weight:750;margin-top:4px}
+.online-invoice-ref{text-align:right;min-width:0}.online-invoice-ref h2{font-size:clamp(23px,3vw,32px);line-height:1;letter-spacing:-.045em}.online-invoice-ref p{font-size:11px;margin-top:6px}
+.online-invoice-badge{display:inline-block;color:var(--pay-orange);background:var(--pay-tint);font-size:11px;padding:5px 9px;border-radius:6px;font-weight:750;margin-top:8px}.online-invoice-badge[data-state=paid]{color:var(--pay-ok);background:var(--pay-ok-bg)}
+.online-invoice-parties{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:22px 0 15px}
+.online-invoice-parties section{background:var(--pay-inset);border:1px solid var(--pay-line);border-radius:10px;padding:15px;min-width:0}
+.online-invoice-document h3{font-size:11px;text-transform:uppercase;letter-spacing:.09em;color:var(--pay-orange);font-weight:800;margin:0 0 8px}
+.online-invoice-parties p{font-size:13px;white-space:pre-wrap;line-height:1.55}
+.online-invoice-parties p:first-child{font-weight:700;color:var(--pay-fg)}
+.online-invoice-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;padding:14px;background:var(--pay-inset);border-radius:10px;margin-bottom:24px}
+.online-invoice-meta span{display:block;color:var(--pay-muted);font-size:10px;text-transform:uppercase;letter-spacing:.06em;font-weight:750}.online-invoice-meta strong{display:block;font-size:13px;margin-top:3px}
+.online-invoice-document .online-project{font-size:13px;letter-spacing:0;color:var(--pay-fg);text-transform:none;margin-bottom:10px}
+.online-table-wrap{overflow-x:auto}.online-invoice-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:13px}
+.online-invoice-table th{background:var(--pay-tint);color:var(--pay-orange);font-size:11px;text-align:right;padding:11px 7px;border:0}.online-invoice-table th:first-child,.online-invoice-table td:first-child{text-align:left;width:42%}.online-invoice-table th:nth-child(2),.online-invoice-table td:nth-child(2){width:11%}
+.online-invoice-table td{color:var(--pay-fg);padding:13px 7px;vertical-align:top;text-align:right;border-bottom:1px solid var(--pay-line);white-space:pre-wrap;overflow-wrap:anywhere}
+.online-invoice-totals{width:min(100%,335px);margin:22px 0 20px auto}.online-invoice-totals>div{display:flex;justify-content:space-between;gap:12px;padding:8px 6px;font-size:13px;border-bottom:1px solid var(--pay-line)}.online-invoice-totals dt{color:var(--pay-muted)}.online-invoice-totals dd{margin:0;text-align:right;font-weight:700;min-width:0}.online-invoice-totals .online-total dt{font-weight:750;color:var(--pay-fg)}.online-invoice-totals .online-due{background:var(--pay-tint);color:var(--pay-orange);border:0;border-radius:8px;padding:12px 10px;margin-top:5px;font-weight:800}.online-invoice-totals .online-due dt{color:inherit}
+.online-invoice-notes{border-top:1px solid var(--pay-line);padding-top:14px;margin-top:18px}.online-invoice-notes p{white-space:pre-wrap;font-size:13px;line-height:1.6}
+.online-invoice-footer{border-top:1px solid var(--pay-line);padding-top:16px;margin-top:25px;color:var(--pay-muted);font-size:12px;text-align:center}
+.online-checkout{position:sticky;top:18px}.online-checkout h2{margin-bottom:15px}.online-checkout .payment-amount-box{margin-bottom:16px}.online-balance-label{display:grid;gap:5px;border-top:1px solid var(--pay-line);margin-top:7px;padding-top:10px}.online-balance-label span{font-size:12px;color:var(--pay-muted)}.online-balance-label strong{color:var(--pay-orange)}
+.online-checkout #inv-form label{display:block;font-size:13px;font-weight:700;color:var(--pay-fg);margin-bottom:7px}.online-checkout #inv-form label span{display:inline}
+.online-checkout #inv-amount{width:100%;padding:12px;border-radius:9px;background:var(--pay-inset);border:1px solid var(--pay-line);color:var(--pay-fg);font:inherit}
+.online-checkout #inv-pay{width:100%;justify-content:center;margin:12px 0 7px}.online-checkout #inv-form p,.online-checkout-note,#inv-payment-message{font-size:12px;line-height:1.6}.online-checkout-note{margin-top:16px!important}.online-checkout .payment-secondary-button{justify-content:center}
+@media(max-width:870px){.online-invoice-grid{grid-template-columns:1fr}.online-checkout{position:static}.online-invoice-document{padding:22px}.online-status-bar{margin-top:16px}}
+@media(max-width:520px){.online-invoice-document{padding:15px}.online-invoice-header{align-items:flex-start;gap:9px}.online-invoice-brand{gap:5px}.online-invoice-brand img{width:39px;height:34px}.online-invoice-brand strong{font-size:16px}.online-invoice-brand small{font-size:8px}.online-invoice-ref h2{font-size:20px}.online-invoice-ref p{font-size:10px}.online-invoice-parties{gap:7px}.online-invoice-parties section{padding:9px}.online-invoice-parties p{font-size:11px}.online-invoice-meta{padding:9px;gap:7px}.online-invoice-meta span{font-size:9px}.online-invoice-meta strong{font-size:11px}.online-invoice-table{font-size:11px}.online-invoice-table th{font-size:10px}.online-invoice-table td,.online-invoice-table th{padding:9px 4px}.online-status-bar{padding:9px;gap:8px}.online-status-bar .payment-secondary-button{font-size:11px;padding:8px}}

@@ -24,3 +24,16 @@ test('full receipt requires both invoice ID and payment reference; public verifi
  const check=await call({action:'receipt-check',rid});assert.equal(check.code,200);assert.equal(check.body.received,50000);assert.equal(check.body.balance,10000);assert.equal(check.body.mode,'test');assert.equal(check.body.details,undefined);assert.equal(check.body.reference,undefined);
  }finally{global.fetch=orig;}
 });
+
+test('online invoice exposes only customer-facing data and exact invoice breakdown, even with disabled payment',async()=>{
+ const orig=global.fetch;
+ const content={stage:'issued',autoGateway:'flutterwave',currency:'NGN',business:'Ruacheon',businessEmail:'business@example.com',businessPhone:'1234',businessAddress:'Company address',client:'Client name',clientEmail:'client@example.com',clientAddress:'Client address',project:'Web design',issued:'2026-12-30',due:'2027-01-06',items:[{description:'Design',qty:'2',rate:'100.25',internal:'do not expose'},{description:'Consultation',qty:'1',rate:'49.50'}],tax:'7.5',discount:'50',payment:'Pay via this page',notes:'Invoice terms',paymentRecords:[{amount:5000,reference:'private',method:'private'}],paymentLink:{provider:'flutterwave',url:'private'},adminNote:'private'};
+ // Subtotal 250.00, discount 50.00, 7.5% tax 15.00, total 215.00, prior payment 50.00.
+ let enabled=false;
+ global.fetch=async(url,opts)=>{const path=new URL(url).pathname;let data;if(path.endsWith('/ruach_invoices'))data=[{id,invoice_number:'INV-1',content}];else if(path.endsWith('/ruach_payment_settings'))data=[{flutterwave_enabled:enabled}];else if(path.endsWith('/ruach_invoice_amounts'))data={total:21500,paid:5000,balance:16500};else throw Error(path);return {ok:true,json:async()=>data};};
+ try{const summary=await p.summary(id);assert.equal(summary.enabled,false);assert.equal(summary.balance,16500);assert.deepEqual(summary.breakdown,{subtotal:25000,discount:5000,tax:1500,taxRate:7.5});assert.deepEqual(summary.details.items,[{description:'Design',qty:2,rate:10025,amount:20050},{description:'Consultation',qty:1,rate:4950,amount:4950}]);assert.equal(summary.details.clientEmail,'client@example.com');assert.equal(summary.details.notes,'Invoice terms');assert.equal(summary.details.payment,'Pay via this page');for(const k of ['stage','paymentRecords','paymentLink','adminNote','autoGateway'])assert.ok(!JSON.stringify(summary).includes('"'+k+'"'));
+ enabled=true;assert.equal((await p.summary(id)).enabled,true);
+ content.stage='draft';assert.equal(await p.summary(id),null);
+ content.stage='cancelled';assert.equal(await p.summary(id),null);
+ }finally{global.fetch=orig;}
+});
