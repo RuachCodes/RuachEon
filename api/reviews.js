@@ -22,8 +22,24 @@ module.exports=async(req,res)=>{
   const action=req.query?.action;
   if(req.method==='GET'&&action===undefined){
    const limit=req.query?.limit==='3'?3:100;
-   const rows=await rpc('ruach_public_reviews',{p_limit:limit});
-   return res.status(200).json(rows.map(({display_name,service,rating,comment})=>({display_name,service,rating,comment})));
+   const rows=await rpc('ruach_public_reviews_v2',{p_limit:limit});
+   return res.status(200).json(rows.map(({display_name,service,rating,comment,payment_evidence,submission_source})=>({display_name,service,rating,comment,payment_evidence,submission_source})));
+  }
+  if(['invite-info','invite-submit'].includes(action)){
+   if(req.method!=='POST')return fail(405,'Method not allowed.');
+   let body=req.body;
+   if(typeof body==='string'||Buffer.isBuffer(body)){if(Buffer.byteLength(body)>4096)return fail(413,'Review too long.');try{body=JSON.parse(body);}catch{return fail(400,'Invalid review.');}}
+   if(!body||JSON.stringify(body).length>4096||typeof body.token!=='string'||!uuid.test(body.token))return fail(404,'Review invitation unavailable.');
+   if(action==='invite-info'){
+    const data=await rpc('ruach_review_invite_info',{p_token:body.token});
+    return data?res.status(200).json({submitted:data.submitted===true,service:data.service}):fail(404,'Review invitation unavailable.');
+   }
+   const fields=validate(body);if(!fields||body.consent!==true)return fail(400,'Enter a name, rating, short review and confirm the publication notice.');
+   const result=await rpc('ruach_review_invite_submit',{p_token:body.token,...fields});
+   if(result.result==='ineligible')return fail(404,'Review invitation unavailable.');
+   if(result.result==='duplicate')return fail(409,'A review has already been submitted for this invoice.');
+   if(result.result!=='submitted')return fail(400,'Check your review details.');
+   return res.status(201).json({submitted:true});
   }
   if(!['eligibility','submit'].includes(action))return fail(404,'Not found.');
   if((action==='eligibility'&&req.method!=='GET')||(action==='submit'&&req.method!=='POST'))return fail(405,'Method not allowed.');

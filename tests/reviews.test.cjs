@@ -10,13 +10,13 @@ test('review endpoints validate and restrict payloads, receipt pairs, public fie
  global.fetch=async(url,opts)=>{
   const rpc=new URL(url).pathname.split('/').pop(),args=JSON.parse(opts.body);calls.push({rpc,args});assert.equal(opts.headers.apikey,'sb_secret_mock');
   let d;
-  if(rpc==='ruach_public_reviews')d=[{display_name:'John',service:'Website design',rating:4.5,comment:'Great.',invoice_id:id,amount:3000,receipt_id:'private',email:'private'}];
+  if(rpc==='ruach_public_reviews_v2')d=[{display_name:'John',service:'Website design',rating:4.5,comment:'Great.',payment_evidence:'recorded',submission_source:'admin',invoice_id:id,amount:3000,receipt_id:'private',email:'private'}];
   else if(rpc==='ruach_review_eligibility')d=args.p_reference===reference&&args.p_invoice===id?{submitted:false,service:'Website design',private:'ignore'}:null;
   else if(rpc==='ruach_review_submit')d=result;else throw Error(rpc);
   return {ok:true,json:async()=>d};
  };
  try{
-  let r=await call('GET',{limit:'3'});assert.deepEqual(r.body,[{display_name:'John',service:'Website design',rating:4.5,comment:'Great.'}]);assert.equal(calls.at(-1).args.p_limit,3);assert.equal(r.headers['Cache-Control'],'no-store');
+  let r=await call('GET',{limit:'3'});assert.deepEqual(r.body,[{display_name:'John',service:'Website design',rating:4.5,comment:'Great.',payment_evidence:'recorded',submission_source:'admin'}]);assert.equal(calls.at(-1).args.p_limit,3);assert.equal(r.headers['Cache-Control'],'no-store');
   r=await call('GET',{action:'eligibility',id,reference});assert.deepEqual(r.body,{submitted:false,service:'Website design'});
   assert.equal((await call('GET',{action:'eligibility',id,reference:'rch-'+'b'.repeat(32)})).code,404);
   assert.equal((await call('POST',{action:'submit',id:'invalid',reference},body)).code,404);

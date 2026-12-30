@@ -10,14 +10,14 @@
  async function load(){
   const ticket=++epoch;busy=true;notice.textContent='Loading reviews…';list.replaceChildren();prev.disabled=next.disabled=true;
   try{
-   const rows=await req('/rest/v1/ruach_reviews?select=id,display_name,name_kind,service,rating,comment,status,flag_reason,created_at&order=created_at.desc,id.desc'+(filter==='private'?'&or=(rating.lt.3.5,flag_reason.in.(privacy,abuse))':filter==='all'?'':'&status=eq.'+filter)+'&offset='+(page*size)+'&limit='+(size+1));
+   const rows=await req('/rest/v1/ruach_reviews?select=id,display_name,name_kind,service,rating,comment,status,flag_reason,payment_evidence,submission_source,created_at&order=created_at.desc,id.desc'+(filter==='private'?'&or=(rating.lt.3.5,flag_reason.in.(privacy,abuse))':filter==='all'?'':'&status=eq.'+filter)+'&offset='+(page*size)+'&limit='+(size+1));
    if(ticket!==epoch)return;
    if(!Array.isArray(rows))throw Error('Invalid response');
    notice.textContent=rows.length?'Page '+(page+1):'No reviews in this view.';
    prev.disabled=page===0;next.disabled=rows.length<=size;
    for(const r of rows.slice(0,size)){
     const card=el('article',undefined,'panel vr-admin-card'), top=el('div',undefined,'vr-admin-top');
-    top.append(el('h2',r.display_name+' · '+Number(r.rating).toFixed(1)+'/5'),el('span',r.status,'vr-admin-status'));card.append(top,el('p',r.service),el('p',r.comment,'vr-admin-comment'),el('small',new Date(r.created_at).toLocaleDateString()));
+    top.append(el('h2',r.display_name+' · '+Number(r.rating).toFixed(1)+'/5'),el('span',r.status,'vr-admin-status'));card.append(top,el('p',r.service),el('p',r.comment,'vr-admin-comment'),el('small',(r.payment_evidence==='verified'?'Verified payment':'Historically recorded payment')+' · '+(r.submission_source==='admin'?'Recorded by admin with customer consent':'Customer submitted')+' · '+new Date(r.created_at).toLocaleDateString()));
     const why=reason(r);if(why)card.append(el('p',why,'vr-warning'));
     const actions=el('div',undefined,'vr-admin-actions');
     if(!why&&r.status!=='approved')actions.append(button('Approve & publish',()=>{if(confirm('Confirm this review contains no hate, abuse, personal details or payment amounts, and the customer name and service are safe to publish. Publish it now?'))moderate(r,'approved');},'primary'));
@@ -25,7 +25,7 @@
     if(r.status==='rejected')actions.append(button('Return to pending',()=>moderate(r,'pending')));
     card.append(actions);list.append(card);
    }
-  }catch(e){if(ticket===epoch)notice.textContent='Unable to load reviews. Check that phase10-verified-reviews.sql has been run.';}
+  }catch(e){if(ticket===epoch)notice.textContent='Unable to load reviews. Check that phase11-review-invitations.sql has been run.';}
   finally{if(ticket===epoch)busy=false;}
  }
  async function moderate(r,status){
