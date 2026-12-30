@@ -26,8 +26,16 @@ module.exports=async function handler(req,res){
    const result=await p.reconcile(t);if(result.status==='pending')return fail(503,'Payment verification pending.');
    return res.status(200).json({received:true});
   }
+  if(req.method==='GET'&&action==='receipt-check'){
+   const rid=req.query?.rid;if(typeof rid!=='string'||!p.uuid.test(rid))return fail(404,'Receipt not found.');
+   const data=await p.receiptCheck(rid);return data?res.status(200).json(data):fail(404,'Receipt not found.');
+  }
   const id=req.query?.id;if(typeof id!=='string'||!p.uuid.test(id))return fail(404,'Invoice unavailable.');
   if(req.method==='GET'){
+   if(action==='receipt'){
+    const reference=req.query?.reference;if(typeof reference!=='string'||!p.ref.test(reference))return fail(404,'Receipt not found.');
+    const data=await p.receipt(id,reference);return data?res.status(200).json(data):fail(404,'Receipt not found.');
+   }
    const data=await p.summary(id);return data?res.status(200).json(data):fail(404,'Invoice unavailable.');
   }
   if(req.method!=='POST')return fail(405,'Method not allowed.');

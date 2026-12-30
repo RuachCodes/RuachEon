@@ -12,3 +12,15 @@ try{
 for(provider of ['paystack','flutterwave']){t={...t,provider};const start=await p.start(id,50000);assert.equal(p.checkoutAllowed(provider,start.url),true);const r=await p.reconcile(t);assert.equal(r.status,'verified');assert.equal(settlement.p_received,50000);assert.equal(settlement.p_reference,reference);assert.equal(settlement.p_provider,provider);}
 const bad={headers:{},setHeader(){},status(c){this.code=c;return this;},json(v){this.body=v;return this;}};await handler({method:'POST',query:{action:'webhook',provider:'flutterwave'},headers:{'verif-hash':'bad'},body:{event:'charge.completed',data:{tx_ref:reference}}},bad);assert.equal(bad.code,401);
 }finally{global.fetch=orig;}});
+
+test('full receipt requires both invoice ID and payment reference; public verification exposes no customer details',async()=>{
+ const orig=global.fetch, rid='bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb';
+ const snapshot={invoice:'INV-9',currency:'NGN',paymentDate:'2026-12-30',details:{client:'Private Client'},totals:{received:50000,balance:10000}};
+ global.fetch=async(url)=>{const u=new URL(url);assert.ok(u.pathname.endsWith('/ruach_invoice_receipts'));const matches=u.searchParams.get('id')==='eq.'+rid||(u.searchParams.get('invoice_id')==='eq.'+id&&u.searchParams.get('reference')==='eq.'+reference);return {ok:true,json:async()=>matches?[{id:rid,reference,receipt_number:'REC-9',mode:'test',snapshot}]:[]};};
+ const call=async query=>{const res={setHeader(){},status(c){this.code=c;return this;},json(b){this.body=b;return this;}};await handler({method:'GET',query},res);return res;};
+ try{const full=await call({action:'receipt',id,reference});assert.equal(full.code,200);assert.equal(full.body.details.client,'Private Client');assert.ok(full.body.qr.length>20);assert.match(full.body.verificationUrl,/receipt-verification.html\?rid=/);
+ assert.equal((await call({action:'receipt',id})).code,404);
+ assert.equal((await call({action:'receipt',id,reference:'rch-'+'b'.repeat(32)})).code,404);
+ const check=await call({action:'receipt-check',rid});assert.equal(check.code,200);assert.equal(check.body.received,50000);assert.equal(check.body.balance,10000);assert.equal(check.body.mode,'test');assert.equal(check.body.details,undefined);assert.equal(check.body.reference,undefined);
+ }finally{global.fetch=orig;}
+});

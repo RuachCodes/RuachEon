@@ -1,6 +1,7 @@
 (() => {
 'use strict';
 const q=new URLSearchParams(location.search),id=q.get('id'),reference=q.get('reference')||q.get('trxref')||q.get('tx_ref');
+if(id&&reference&&/^[0-9a-f-]{36}$/i.test(id)&&/^rch-[0-9a-f]{32}$/.test(reference)){location.replace('/payment-success.html?id='+encodeURIComponent(id)+'&receipt_ref='+encodeURIComponent(reference));return;}
 const el=id=>document.getElementById(id),status=el('inv-status'),form=el('inv-form'),amount=el('inv-amount'),button=el('inv-pay'),refresh=el('inv-refresh');
 const endpoint='/api/invoice-checkout?id='+encodeURIComponent(id||'');let busy=false,summary,verifiedNotice='';
 const money=(n,c)=>new Intl.NumberFormat('en-GB',{style:'currency',currency:c,currencyDisplay:'code',minimumFractionDigits:2,maximumFractionDigits:2}).format(n/100);

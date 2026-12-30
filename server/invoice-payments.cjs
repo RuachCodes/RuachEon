@@ -26,9 +26,21 @@ async function invoice(id){return (await db('ruach_invoices?select=id,invoice_nu
 async function attempt(reference){return (await db('ruach_invoice_attempts?select=*&reference=eq.'+reference+'&limit=1'))[0];}
 async function summary(id){const row=await invoice(id);if(!row||!['issued','sent'].includes(row.content?.stage)||!providers.includes(row.content.autoGateway))return null;const a=await rpc('ruach_invoice_amounts',{v:row.content});const s=(await db('ruach_payment_settings?select=paystack_enabled,flutterwave_enabled&id=eq.1'))[0];let enabled=false;try{secret(row.content.autoGateway);origin();enabled=s?.[row.content.autoGateway+'_enabled']===true;}catch{}
  return {invoice:row.invoice_number,currency:row.content.currency,total:Number(a.total),paid:Number(a.paid),balance:Number(a.balance),enabled};}
-async function start(id,amount){const reference='rch-'+crypto.randomBytes(16).toString('hex');const m=mode();const callback=origin()+'/invoice-payment.html?id='+id;const row=await invoice(id);if(!row||!providers.includes(row.content?.autoGateway))throw Error('Checkout unavailable');secret(row.content.autoGateway);
+async function start(id,amount){const reference='rch-'+crypto.randomBytes(16).toString('hex');const m=mode();const callback=origin()+'/payment-success.html?id='+id+'&receipt_ref='+reference;const row=await invoice(id);if(!row||!providers.includes(row.content?.autoGateway))throw Error('Checkout unavailable');secret(row.content.autoGateway);
  const a=await rpc('ruach_invoice_reserve',{p_invoice:id,p_reference:reference,p_amount:amount,p_mode:m});const provider=a.provider;let d;if(provider==='paystack')d=await gateway(provider,'/transaction/initialize',{email:a.email,amount:String(amount),currency:a.currency,reference,callback_url:callback});else d=await gateway(provider,'/payments',{tx_ref:reference,amount:(amount/100).toFixed(2),currency:a.currency,redirect_url:callback,customer:{email:a.email},customizations:{title:'Ruacheon invoice payment'}});
  const link=provider==='paystack'?d.authorization_url:d.link;if(!checkoutAllowed(provider,link)||(provider==='paystack'&&d.reference!==reference))throw Error('Invalid checkout response');return {url:link,reference};}
 function verifiedData(provider,d,t){if(provider==='paystack'){if(d.status!=='success')return null;if(d.reference!==t.reference||d.domain!==t.mode)throw Error('Reference or payment mode mismatch');if(!Number.isSafeInteger(d.amount)||d.amount<=0||d.amount>100000000000||!/^\d+$/.test(String(d.id)))throw Error('Invalid received amount');return {currency:d.currency,amount:d.amount,transaction:String(d.id),date:d.paid_at};}if(d.status!=='successful')return null;if(d.tx_ref!==t.reference)throw Error('Reference mismatch');const amount=minor(d.amount);if(!amount||!/^\d+$/.test(String(d.id)))throw Error('Invalid received amount');return {currency:d.currency,amount,transaction:String(d.id),date:d.created_at};}
 async function reconcile(t){if(t.status!=='pending')return {status:t.status};if(t.mode!==mode())throw Error('Payment mode mismatch');const d=await gateway(t.provider,t.provider==='paystack'?'/transaction/verify/'+t.reference:'/transactions/verify_by_reference?tx_ref='+t.reference);const v=verifiedData(t.provider,d,t);if(!v)return {status:'pending'};if(!currencies.includes(v.currency))throw Error('Invalid currency');const day=String(v.date||'').slice(0,10);return rpc('ruach_invoice_settle',{p_reference:t.reference,p_provider:t.provider,p_mode:t.mode,p_transaction:v.transaction,p_currency:v.currency,p_received:v.amount,p_date:/^\d{4}-\d{2}-\d{2}$/.test(day)?day:new Date().toISOString().slice(0,10)});}
-module.exports={uuid,ref,minor,providers,summary,start,attempt,reconcile,signed,verifiedData,checkoutAllowed};
+async function receipt(id,reference){
+ const r=(await db('ruach_invoice_receipts?select=id,reference,receipt_number,mode,snapshot&invoice_id=eq.'+id+'&reference=eq.'+reference+'&limit=1'))[0];
+ if(!r)return null;
+ const verificationUrl=origin()+'/receipt-verification.html?rid='+r.id;
+ const QRCode=require('./vendor/QRCode');const qr=new QRCode(-1,0);qr.addData(verificationUrl);qr.make();
+ return {...r.snapshot,number:r.receipt_number,reference:r.reference,mode:r.mode,verificationUrl,qr:qr.modules};
+}
+async function receiptCheck(id){
+ const r=(await db('ruach_invoice_receipts?select=receipt_number,mode,snapshot&id=eq.'+id+'&limit=1'))[0];
+ if(!r)return null;
+ const s=r.snapshot;return {number:r.receipt_number,mode:r.mode,currency:s.currency,paymentDate:s.paymentDate,received:s.totals.received,balance:s.totals.balance};
+}
+module.exports={receipt,receiptCheck,uuid,ref,minor,providers,summary,start,attempt,reconcile,signed,verifiedData,checkoutAllowed};
