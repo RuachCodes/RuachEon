@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en" data-ruach-theme="dark">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Ruacheon | Website management</title><link rel="icon" href="/Ruach%20favicon.png"><link rel="stylesheet" href="/ruacheon-cms/dashboard.css"><script src="/ruacheon-cms/theme.js"></script><script src="/ruacheon-cms/config.js"></script><script src="/ruacheon-cms/client.js"></script><script defer src="/ruacheon-cms/dashboard.js?v=6"></script><link rel="stylesheet" href="/ruacheon-cms/content-admin.css"><script defer src="/ruacheon-cms/account.js?v=6"></script><link rel="stylesheet" href="/ruacheon-cms/invoices.css?v=7"><link rel="stylesheet" href="/ruacheon-cms/payments.css"><script defer src="/ruacheon-cms/payment-shared.js?v=8"></script><script defer src="/ruacheon-cms/payments-admin.js?v=8"></script><script defer src="/ruacheon-cms/invoice-export.js?v=9"></script><script defer src="/ruacheon-cms/invoices.js?v=11"></script><script defer src="/ruacheon-cms/content-admin.js"></script></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Ruacheon | Website management</title><link rel="icon" href="/Ruach%20favicon.png"><link rel="stylesheet" href="/ruacheon-cms/dashboard.css"><script src="/ruacheon-cms/theme.js"></script><script src="/ruacheon-cms/config.js"></script><script src="/ruacheon-cms/client.js"></script><script defer src="/ruacheon-cms/dashboard.js?v=6"></script><link rel="stylesheet" href="/ruacheon-cms/content-admin.css"><script defer src="/ruacheon-cms/account.js?v=6"></script><link rel="stylesheet" href="/ruacheon-cms/invoices.css?v=7"><link rel="stylesheet" href="/ruacheon-cms/payments.css"><script defer src="/ruacheon-cms/payment-shared.js?v=8"></script><script defer src="/ruacheon-cms/payments-admin.js?v=8"></script><script defer src="/ruacheon-cms/invoice-export.js?v=9"></script><script defer src="/ruacheon-cms/invoices.js?v=11"></script><link rel="stylesheet" href="/ruacheon-cms/reviews.css?v=1"><script defer src="/ruacheon-cms/reviews-admin.js?v=1"></script><script defer src="/ruacheon-cms/content-admin.js?v=2"></script></head>
 <body class="admin-app">
 <header class="top">
   <button type="button" id="menu-toggle" class="icon-button menu-toggle" aria-controls="cms-navigation" aria-expanded="false" aria-label="Open navigation" hidden><span class="hamburger" aria-hidden="true"></span></button>
@@ -25,6 +25,7 @@
     <button id="tab-blog" type="button"><span class="nav-icon" aria-hidden="true">✎</span> Blog manager</button>
     <button id="tab-invoices" type="button"><span class="nav-icon" aria-hidden="true">▧</span> Invoices</button>
     <button id="tab-payments" type="button"><span class="nav-icon" aria-hidden="true">◈</span> Payments</button>
+    <button id="tab-reviews" type="button"><span class="nav-icon" aria-hidden="true">★</span> Reviews</button>
     <button id="tab-account" type="button"><span class="nav-icon" aria-hidden="true">⚙</span> Account settings</button>
     <div class="sidebar-bottom"><a href="/" target="_blank" rel="noopener">View live website <span aria-hidden="true">↗</span></a></div>
   </nav>
@@ -39,6 +40,7 @@
         <button type="button" data-module="blog" class="module-card"><span class="module-icon" aria-hidden="true">✎</span><strong>Blog manager</strong><span>Manage article drafts, cover images and the daily rotation.</span><b>Manage articles →</b></button>
         <button type="button" data-module="invoices" class="module-card"><span class="module-icon" aria-hidden="true">▧</span><strong>Invoices</strong><span>Create professional branded invoices and manage billing history.</span><b>Manage invoices →</b></button>
         <button type="button" data-module="payments" class="module-card"><span class="module-icon" aria-hidden="true">◈</span><strong>Payments</strong><span>Manage payment gateways, checkout links and invoice options.</span><b>Manage payments →</b></button>
+        <button type="button" data-module="reviews" class="module-card"><span class="module-icon" aria-hidden="true">★</span><strong>Reviews</strong><span>Moderate verified customer feedback.</span><b>Manage reviews →</b></button>
         <button type="button" data-module="account" class="module-card"><span class="module-icon" aria-hidden="true">⚙</span><strong>Account settings</strong><span>Manage your username, email and password.</span><b>Manage account →</b></button>
       </div>
       <div class="section-head"><h2>Portfolio by category</h2><button type="button" data-module="portfolio">View all →</button></div>
@@ -63,6 +65,7 @@
     <div id="content-workspace" hidden></div>
     <section id="invoices-workspace" hidden aria-labelledby="invoice-title"></section>
     <section id="payments-workspace" hidden aria-labelledby="payments-title"></section>
+    <section id="reviews-workspace" hidden></section>
     <section id="account-workspace" hidden aria-labelledby="account-heading">
       <div class="heading"><div><div class="eyebrow">RUACHEON / ACCOUNT</div><h1 id="account-heading">Account settings</h1><p>Manage your personal admin profile and sign-in details.</p></div></div>
       <div class="panel account-summary">
