@@ -1,5 +1,0 @@
-{
-  "rewrites": [
-    { "source": "/MisterHODLake", "destination": "/MisterHODLake/index.html" }
-  ]
-}
