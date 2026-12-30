@@ -1,11 +1,11 @@
 <!doctype html><html lang="en" data-ruach-theme="dark"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
-<title>Invoice payment | Ruacheon</title><link rel="icon" href="/Ruach%20favicon.png"><link rel="stylesheet" href="/ruacheon-cms/dashboard.css"><link rel="stylesheet" href="/ruacheon-cms/payments-experience.css?v=3"><link rel="stylesheet" href="/ruacheon-cms/invoice-online.css?v=1"><script src="/ruacheon-cms/theme.js"></script>
-<script defer src="/ruacheon-cms/invoice-payment.js?v=10"></script>
+<title>Invoice payment | Ruacheon</title><link rel="icon" href="/Ruach%20favicon.png"><link rel="stylesheet" href="/ruacheon-cms/dashboard.css"><link rel="stylesheet" href="/ruacheon-cms/payments-experience.css?v=3"><link rel="stylesheet" href="/ruacheon-cms/invoice-online.css?v=2"><script src="/ruacheon-cms/theme.js"></script>
+<script defer src="/ruacheon-cms/invoice-payment.js?v=11"></script>
 </head><body class="pay-public pay-experience">
 <header class="payment-header"><div class="payment-header-inner"><a href="/" class="payment-brand"><img src="/Ruach%20favicon.png" alt="" width="52" height="40"><span>RUACHEON<small>TIMELESS TECH</small></span></a><nav><a href="/contact.html" class="payment-header-help">Contact</a></nav></div></header>
 <main class="payment-main online-invoice-main">
-<section class="payment-hero"><div class="payment-hero-content"><h1>Your invoice<span>.</span></h1><p>Review your full invoice and pay your current balance securely.</p></div><div class="payment-hero-safe"><span class="payment-lock" aria-hidden="true"></span><div><strong>Secure online payment</strong><small>Your payment is verified before the balance updates.</small></div></div></section>
+<section class="payment-hero"><div class="payment-hero-content"><h1>Your invoice<span>.</span></h1><p>Review your full invoice and pay your current balance securely.</p></div><div class="online-hero-payment"><form id="inv-top-form" hidden aria-label="Quick invoice payment"><div class="online-hero-balance"><span>Outstanding balance</span><strong id="inv-top-balance"></strong></div><label for="inv-top-amount">Amount to pay (<span id="inv-top-currency"></span>)</label><div class="online-hero-input"><input id="inv-top-amount" type="number" min="0.01" step="0.01" inputmode="decimal" required><button class="payment-action" id="inv-top-pay" type="submit">Pay Now!!!</button></div><small>Pay in full or enter a partial amount.</small></form><div id="inv-hero-safe" class="payment-hero-safe"><span class="payment-lock" aria-hidden="true"></span><div><strong>Secure online payment</strong><small>Your payment is verified before the balance updates.</small></div></div></div></section>
 <div class="online-status-bar"><p id="inv-status" role="status" aria-live="polite">Loading invoice…</p><button class="payment-secondary-button" type="button" id="inv-refresh">Refresh invoice</button></div>
 <div id="inv-details" class="online-invoice-grid" hidden>
 <article class="online-invoice-document" aria-label="Full invoice">
@@ -21,7 +21,7 @@
 </article>
 <aside class="payment-side-card online-checkout" aria-label="Payment summary">
 <h2>Payment summary</h2><div class="payment-amount-box"><div class="payment-amount-label"><span>Total invoice</span><strong id="inv-total"></strong></div><div class="payment-amount-label"><span>Amount received</span><strong id="inv-paid"></strong></div><div class="online-balance-label"><span>Outstanding balance</span><strong id="inv-balance" class="payment-card-amount"></strong></div></div>
-<form id="inv-form" hidden><label for="inv-amount">Amount to pay (<span id="inv-currency"></span>)</label><input id="inv-amount" name="amount" type="number" min="0.01" step="0.01" inputmode="decimal" required><button class="payment-action" type="submit" id="inv-pay">Continue to secure payment</button><p>Enter the full outstanding amount or a partial payment.</p></form>
+<form id="inv-form" hidden><label for="inv-amount">Amount to pay (<span id="inv-currency"></span>)</label><input id="inv-amount" name="amount" type="number" min="0.01" step="0.01" inputmode="decimal" required><button class="payment-action" type="submit" id="inv-pay">Pay Now!!!</button><p>Enter the full outstanding amount or a partial payment.</p></form>
 <p id="inv-payment-message" hidden></p><p class="online-checkout-note">After a verified payment, you can download your branded payment receipt.</p>
 <a class="payment-secondary-button" href="/contact.html">Get payment assistance</a>
 </aside>

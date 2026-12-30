@@ -36,3 +36,22 @@ test('online invoice renders full details as text, permits partial payment, refr
  assert.equal(fresh.nodes.get('inv-details').hidden,true);
  assert.equal(fresh.nodes.get('inv-refresh').disabled,false);
 });
+
+test('both Pay Now!!! buttons share amounts and prevent duplicate checkout; paid or unavailable invoice has no payment buttons',async()=>{
+ assert.match(html, /id="inv-top-pay" type="submit">Pay Now!!!<\/button>/);
+ assert.match(html, /id="inv-pay">Pay Now!!!<\/button>/);
+ const {nodes,calls,navigation}=mount(sample);await flush();
+ assert.equal(nodes.get('inv-top-form').hidden,false);
+ assert.equal(nodes.get('inv-top-amount').value,'165.00');
+ nodes.get('inv-top-amount').value='90.00';nodes.get('inv-top-amount').oninput();
+ assert.equal(nodes.get('inv-amount').value,'90.00');
+ nodes.get('inv-amount').value='80.00';nodes.get('inv-amount').oninput();
+ assert.equal(nodes.get('inv-top-amount').value,'80.00');
+ await Promise.all([nodes.get('inv-top-form').onsubmit({preventDefault(){}}),nodes.get('inv-form').onsubmit({preventDefault(){}})]);
+ assert.equal(calls.filter(c=>c.url.includes('action=start')).length,1);
+ assert.equal(JSON.parse(calls.at(-1).options.body).amount,'80.00');
+ assert.equal(navigation.length,1);
+ for(const d of [{...sample,paid:21500,balance:0},{...sample,enabled:false},null]){
+  const m=mount(d);await flush();assert.equal(m.nodes.get('inv-top-form').hidden,true);assert.equal(m.nodes.get('inv-form').hidden,true);
+ }
+});
